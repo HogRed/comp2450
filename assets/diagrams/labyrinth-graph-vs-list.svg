@@ -11,8 +11,8 @@
     .node-iso    { fill: #f2e4bc; stroke: #8b5a00; stroke-width: 1.4; stroke-dasharray: 3 2.5; }
     .edge        { stroke: #8b5a00; stroke-width: 1.4; fill: none; opacity: 0.8; }
     .edge-cycle  { stroke: #6b0f0f; stroke-width: 1.8; fill: none; opacity: 0.85; }
-    .node-label  { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #2a1a0a; font-weight: 700; text-anchor: middle; }
-    .node-label-sm { font-family: Consolas, 'Courier New', monospace; font-size: 9px; fill: #2a1a0a; font-weight: 700; text-anchor: middle; }
+    .node-label  { font-family: Consolas, 'Courier New', monospace; font-size: 10px; fill: #2a1a0a; font-weight: 700; text-anchor: middle; }
+    .node-label-sm { font-family: Consolas, 'Courier New', monospace; font-size: 8.5px; fill: #2a1a0a; font-weight: 700; text-anchor: middle; }
     .panel-title { font-family: Georgia, serif; font-size: 12px; fill: #6b0f0f; font-weight: 700; text-anchor: middle; text-transform: uppercase; letter-spacing: 0.10em; }
     .subtitle    { font-family: Georgia, serif; font-size: 11px; fill: #4a3a2a; font-style: italic; text-anchor: middle; }
     .col-title   { font-family: Georgia, serif; font-size: 13px; fill: #6b0f0f; font-weight: 700; text-anchor: middle; letter-spacing: 0.06em; }
@@ -57,18 +57,18 @@
   <line class="edge" x1="268" y1="380" x2="338" y2="330"/>
 
   <!-- nodes -->
-  <circle class="node-root" cx="150" cy="132" r="20"/><text class="node-label-sm" x="150" y="135">Entrance</text>
-  <circle class="node" cx="108" cy="196" r="18"/><text class="node-label" x="108" y="199">Goblin</text>
-  <circle class="node" cx="232" cy="186" r="18"/><text class="node-label-sm" x="232" y="189">Skeleton</text>
-  <circle class="node" cx="100" cy="278" r="18"/><text class="node-label" x="100" y="281">Wraith</text>
-  <circle class="node" cx="244" cy="270" r="20"/><text class="node-label-sm" x="244" y="266">Necro-</text><text class="node-label-sm" x="244" y="277">thrall</text>
-  <circle class="node" cx="58"  cy="360" r="20"/><text class="node-label-sm" x="58" y="356">Shadow</text><text class="node-label-sm" x="58" y="367">Hound</text>
-  <circle class="node" cx="176" cy="356" r="16"/><text class="node-label" x="176" y="359">Lich</text>
-  <circle class="node" cx="268" cy="380" r="16"/><text class="node-label" x="268" y="383">Stair</text>
-  <circle class="node" cx="338" cy="330" r="18"/><text class="node-label-sm" x="338" y="333">Frostmaw</text>
+  <circle class="node-root" cx="150" cy="132" r="22"/><text class="node-label-sm" x="150" y="135">Entrance</text>
+  <circle class="node" cx="108" cy="196" r="22"/><text class="node-label" x="108" y="199">Goblin</text>
+  <circle class="node" cx="232" cy="186" r="22"/><text class="node-label-sm" x="232" y="189">Skeleton</text>
+  <circle class="node" cx="100" cy="278" r="22"/><text class="node-label" x="100" y="281">Wraith</text>
+  <circle class="node" cx="244" cy="270" r="22"/><text class="node-label-sm" x="244" y="266">Necro-</text><text class="node-label-sm" x="244" y="277">thrall</text>
+  <circle class="node" cx="58"  cy="360" r="22"/><text class="node-label-sm" x="58" y="356">Shadow</text><text class="node-label-sm" x="58" y="367">Hound</text>
+  <circle class="node" cx="176" cy="356" r="22"/><text class="node-label" x="176" y="359">Lich</text>
+  <circle class="node" cx="268" cy="380" r="22"/><text class="node-label" x="268" y="383">Stair</text>
+  <circle class="node" cx="338" cy="330" r="22"/><text class="node-label-sm" x="338" y="333">Frostmaw</text>
 
   <!-- isolated Oubliette, floating with no edges -->
-  <circle class="node-iso" cx="362" cy="150" r="20"/><text class="node-label-sm" x="362" y="147">Oubli-</text><text class="node-label-sm" x="362" y="158">ette</text>
+  <circle class="node-iso" cx="362" cy="150" r="22"/><text class="node-label-sm" x="362" y="147">Oubli-</text><text class="node-label-sm" x="362" y="158">ette</text>
 
   <!-- annotations -->
   <text class="cycle-tag" x="168" y="178">the cycle</text>
@@ -88,8 +88,8 @@
   <text class="row-key" x="456" y="164">Goblin:</text><text class="row-val" x="556" y="164">Entrance, Skeleton, Wraith</text>
   <text class="row-key" x="456" y="190">Skeleton:</text><text class="row-val" x="556" y="190">Entrance, Goblin, Necrothrall</text>
   <text class="row-key" x="456" y="216">Wraith:</text><text class="row-val" x="556" y="216">Goblin, Shadow Hound, Lich</text>
-  <text class="row-key" x="456" y="242">Necrothrall:</text><text class="row-val" x="572" y="242">Skeleton, Lich</text>
-  <text class="row-key" x="456" y="268">Shadow Hound:</text><text class="row-val" x="582" y="268">Wraith</text>
+  <text class="row-key" x="456" y="242">Necrothrall:</text><text class="row-val" x="556" y="242">Skeleton, Lich</text>
+  <text class="row-key" x="456" y="268">Shadow Hound:</text><text class="row-val" x="556" y="268">Wraith</text>
   <text class="row-key" x="456" y="294">Lich:</text><text class="row-val" x="556" y="294">Wraith, Necrothrall, Stair</text>
   <text class="row-key" x="456" y="320">Stair:</text><text class="row-val" x="556" y="320">Lich, Frostmaw</text>
   <text class="row-key" x="456" y="346">Frostmaw:</text><text class="row-val" x="556" y="346">Stair</text>

@@ -62,9 +62,9 @@
   <!-- concentric level rings centred on Entrance (160,158); clipped to the panel so they
        read as fanning arcs without spilling out the top/left or into the queue strip -->
   <g clip-path="url(#bfs-left-clip)">
-    <circle class="ring" cx="160" cy="158" r="54"/>
-    <circle class="ring" cx="160" cy="158" r="92"/>
-    <circle class="ring" cx="160" cy="158" r="130"/>
+    <circle class="ring" cx="160" cy="158" r="33"/>
+    <circle class="ring" cx="160" cy="158" r="99"/>
+    <circle class="ring" cx="160" cy="158" r="146"/>
   </g>
 
   <!-- edges -->
@@ -90,7 +90,7 @@
   <circle class="badge" cx="235" cy="193" r="8"/><text class="badge-text" x="235" y="196">3</text>
 
   <circle class="lvl2" cx="95" cy="262" r="15"/><text class="node-label" x="95" y="265">Wr</text>
-  <circle class="badge" cx="110" cy="249" r="8"/><text class="badge-text" x="110" y="252">4</text>
+  <circle class="badge" cx="80" cy="249" r="8"/><text class="badge-text" x="80" y="252">4</text>
 
   <circle class="lvl2" cx="232" cy="262" r="16"/><text class="node-label" x="232" y="265">Necro</text>
   <circle class="badge" cx="248" cy="249" r="8"/><text class="badge-text" x="248" y="252">5</text>
@@ -98,23 +98,23 @@
   <circle class="lvl3" cx="72" cy="322" r="15"/><text class="node-label" x="72" y="325">SH</text>
   <circle class="badge" cx="57" cy="309" r="8"/><text class="badge-text" x="57" y="312">6</text>
 
-  <circle class="lvl3" cx="168" cy="322" r="14"/><text class="node-label" x="168" y="325">Lich</text>
-  <circle class="badge" cx="183" cy="310" r="8"/><text class="badge-text" x="183" y="313">7</text>
+  <circle class="lvl3" cx="168" cy="322" r="15"/><text class="node-label" x="168" y="325">Lich</text>
+  <circle class="badge" cx="153" cy="334" r="8"/><text class="badge-text" x="153" y="337">7</text>
 
-  <circle class="lvl4" cx="222" cy="372" r="14"/><text class="node-label" x="222" y="375">Stair</text>
+  <circle class="lvl4" cx="222" cy="372" r="16"/><text class="node-label" x="222" y="375">Stair</text>
   <circle class="badge" cx="237" cy="360" r="8"/><text class="badge-text" x="237" y="363">8</text>
 
   <circle class="lvl5" cx="182" cy="416" r="15"/><text class="node-label" x="182" y="419">Frost</text>
   <circle class="badge" cx="197" cy="404" r="8"/><text class="badge-text" x="197" y="407">9</text>
 
   <!-- queue strip (horizontal): rooms enter at back, leave at front -->
-  <text class="strip-title" x="316" y="150">FIFO queue</text>
-  <rect class="cell-head" x="296" y="160" width="22" height="20" rx="2"/><text class="cell-label" x="307" y="173">Wr</text>
-  <rect class="cell" x="318" y="160" width="26" height="20" rx="2"/><text class="cell-label" x="331" y="173">Necro</text>
-  <rect class="cell" x="344" y="160" width="22" height="20" rx="2"/><text class="cell-label" x="355" y="173">SH</text>
-  <text class="ptr-text" x="307" y="194">front</text>
-  <text class="ptr-text" x="355" y="194">back</text>
-  <text class="op-small" x="331" y="216" style="font-size:8.5px">leave front · enter back</text>
+  <text class="strip-title" x="332" y="290">FIFO queue</text>
+  <rect class="cell-head" x="292" y="300" width="24" height="20" rx="2"/><text class="cell-label" x="304" y="313">Wr</text>
+  <rect class="cell" x="316" y="300" width="32" height="20" rx="2"/><text class="cell-label" x="332" y="313">Necro</text>
+  <rect class="cell" x="348" y="300" width="24" height="20" rx="2"/><text class="cell-label" x="360" y="313">SH</text>
+  <text class="ptr-text" x="304" y="334">front</text>
+  <text class="ptr-text" x="360" y="334">back</text>
+  <text class="op-small" x="332" y="354" style="font-size:8.5px">leave front · enter back</text>
 
   <text class="order"       x="206" y="416" style="opacity:0">x</text>
   <text class="col-caption" x="206" y="446">En · Gob · Skel · Wr · Necro · SH · Lich · Stair · Frost</text>
@@ -137,7 +137,7 @@
   <line class="edge-branch" x1="483" y1="262" x2="460" y2="322"/>
 
   <!-- dashed backtrack: from the dead-end chain back up to Wraith -->
-  <path class="edge-back" d="M556,322 C520,300 500,285 489,278"/>
+  <path class="edge-back" d="M543,326 C520,326 492,306 487,277"/>
 
   <!-- nodes with DFS badges: En1 Skel2 Necro3 Lich4 Stair5 Frost6 Wr7 SH8 Gob9 -->
   <circle class="node-root" cx="548" cy="158" r="16"/><text class="node-label" x="548" y="161">En</text>
@@ -158,16 +158,16 @@
   <circle class="node" cx="460" cy="322" r="15"/><text class="node-label" x="460" y="325">SH</text>
   <circle class="badge" cx="445" cy="309" r="8"/><text class="badge-text" x="445" y="312">8</text>
 
-  <circle class="node" cx="556" cy="322" r="14"/><text class="node-label" x="556" y="325">Lich</text>
+  <circle class="node" cx="556" cy="322" r="15"/><text class="node-label" x="556" y="325">Lich</text>
   <circle class="badge" cx="571" cy="310" r="8"/><text class="badge-text" x="571" y="313">4</text>
 
-  <circle class="node" cx="610" cy="372" r="14"/><text class="node-label" x="610" y="375">Stair</text>
+  <circle class="node" cx="610" cy="372" r="16"/><text class="node-label" x="610" y="375">Stair</text>
   <circle class="badge" cx="625" cy="360" r="8"/><text class="badge-text" x="625" y="363">5</text>
 
   <circle class="node" cx="570" cy="416" r="15"/><text class="node-label" x="570" y="419">Frost</text>
   <circle class="badge" cx="585" cy="404" r="8"/><text class="badge-text" x="585" y="407">6</text>
 
-  <text class="op-small" x="500" y="300" style="font-size:8px;fill:#6b0f0f">backtrack</text>
+  <text class="op-small" x="512" y="338" style="font-size:8px;fill:#6b0f0f">backtrack</text>
 
   <!-- stack strip (vertical): push/pop at top -->
   <text class="strip-title" x="712" y="138">LIFO stack</text>

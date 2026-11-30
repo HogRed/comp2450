@@ -49,21 +49,21 @@
   <line class="door" x1="200" y1="150" x2="265" y2="252"/>
   <line class="door" x1="135" y1="252" x2="265" y2="252"/>
 
-  <!-- spiralling loop arrow En->Gob->Skel->En, drawn just inside the triangle -->
-  <path class="loop-arrow" d="M188,162 C168,190 152,214 142,238"/>
-  <polygon class="arrow-fill" points="138,242 148,240 144,231"/>
-  <path class="loop-arrow" d="M154,256 C180,266 220,266 246,256"/>
-  <polygon class="arrow-fill" points="250,254 240,250 241,260"/>
-  <path class="loop-arrow" d="M258,238 C248,214 232,190 212,162"/>
-  <polygon class="arrow-fill" points="208,158 212,168 219,161"/>
+  <!-- loop arrow En->Gob->Skel->En, drawn just OUTSIDE each door so it never rides on the door line -->
+  <path class="loop-arrow" d="M173,167 C157,183 145,201 138,223"/>
+  <polygon class="arrow-fill" points="135,228 136,218 143,223"/>
+  <path class="loop-arrow" d="M166,265 C190,271 213,271 236,265"/>
+  <polygon class="arrow-fill" points="243,265 234,270 234,260"/>
+  <path class="loop-arrow" d="M260,221 C254,199 242,181 225,165"/>
+  <polygon class="arrow-fill" points="222,160 230,165 223,170"/>
   <!-- a fainter inner second lap to suggest "again and again" -->
   <path class="loop-arrow2" d="M192,176 C178,198 168,216 162,234"/>
-  <path class="loop-arrow2" d="M170,250 C190,257 214,257 232,250"/>
+  <path class="loop-arrow2" d="M172,238 C190,244 212,244 230,238"/>
   <path class="loop-arrow2" d="M240,234 C232,216 222,198 208,176"/>
 
   <!-- nodes -->
   <circle class="node-root" cx="200" cy="150" r="17"/><text class="node-label" x="200" y="146" style="font-size:8.5px">Entr-</text><text class="node-label" x="200" y="156" style="font-size:8.5px">ance</text>
-  <circle class="node" cx="135" cy="252" r="17"/><text class="node-label" x="135" y="255">Goblin</text>
+  <circle class="node" cx="135" cy="252" r="17"/><text class="node-label" x="135" y="255" style="font-size:9px">Goblin</text>
   <circle class="node" cx="265" cy="252" r="17"/><text class="node-label" x="265" y="248" style="font-size:8.5px">Skel-</text><text class="node-label" x="265" y="258" style="font-size:8.5px">eton</text>
 
   <!-- "again and again" tag in the middle -->
@@ -71,10 +71,10 @@
   <text class="step-tag" x="200" y="226">and again</text>
 
   <!-- the corridor beyond, never reached -->
-  <line class="skip-arrow" x1="265" y1="269" x2="300" y2="320"/>
-  <text class="skip-tag" x="318" y="312">corridor</text>
-  <text class="skip-tag" x="318" y="324">beyond —</text>
-  <text class="skip-tag" x="318" y="336">never reached</text>
+  <line class="skip-arrow" x1="265" y1="269" x2="296" y2="314"/>
+  <text class="skip-tag" x="336" y="312">corridor</text>
+  <text class="skip-tag" x="336" y="324">beyond —</text>
+  <text class="skip-tag" x="336" y="336">never reached</text>
 
   <text class="doom-tag" x="200" y="364">hangs forever —</text>
   <text class="doom-tag" x="200" y="380">never reaches the corridor beyond</text>
@@ -90,23 +90,23 @@
   <line class="door" x1="475" y1="252" x2="605" y2="252"/>
 
   <!-- walk arrows: En->Gob (1), Gob->Skel (2); Skel back to En is REFUSED -->
-  <path class="walk-arrow" d="M528,162 C508,190 492,214 482,238"/>
-  <polygon class="arrow-fill-g" points="478,242 488,240 484,231"/>
-  <text class="step-tag-g" x="486" y="200">1</text>
+  <path class="walk-arrow" d="M513,167 C497,183 485,201 478,223"/>
+  <polygon class="arrow-fill-g" points="475,228 476,218 483,223"/>
+  <text class="step-tag-g" x="476" y="190">1</text>
 
-  <path class="walk-arrow" d="M494,256 C520,266 560,266 586,256"/>
-  <polygon class="arrow-fill-g" points="590,254 580,250 581,260"/>
-  <text class="step-tag-g" x="540" y="278">2</text>
+  <path class="walk-arrow" d="M506,265 C530,271 553,271 576,265"/>
+  <polygon class="arrow-fill-g" points="583,265 574,270 574,260"/>
+  <text class="step-tag-g" x="541" y="289">2</text>
 
   <!-- refused re-entry Skel->En -->
-  <path class="skip-arrow" d="M598,238 C588,214 572,190 552,162"/>
+  <path class="skip-arrow" d="M600,221 C594,199 582,181 565,165"/>
   <text class="skip-tag" x="638" y="192">already</text>
   <text class="skip-tag" x="638" y="204">visited —</text>
   <text class="skip-tag" x="638" y="216">skip</text>
 
   <!-- nodes (checked off green) -->
   <circle class="node-done" cx="540" cy="150" r="17"/><text class="node-label" x="540" y="146" style="font-size:8.5px">Entr-</text><text class="node-label" x="540" y="156" style="font-size:8.5px">ance</text>
-  <circle class="node-done" cx="475" cy="252" r="17"/><text class="node-label" x="475" y="255">Goblin</text>
+  <circle class="node-done" cx="475" cy="252" r="17"/><text class="node-label" x="475" y="255" style="font-size:9px">Goblin</text>
   <circle class="node-done" cx="605" cy="252" r="17"/><text class="node-label" x="605" y="248" style="font-size:8.5px">Skel-</text><text class="node-label" x="605" y="258" style="font-size:8.5px">eton</text>
 
   <!-- clean exit down the passage to the rest of the map -->
