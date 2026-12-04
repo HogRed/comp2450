@@ -199,7 +199,15 @@ public:
     //   new key and leaves an existing one untouched.)
     // Stub is a no-op, so roomCount() stays 0 and phase 1 FAILs.
     void addRoom(const std::string& room) {
-        (void)room;   // TODO Monday — ensure `room` is a key in adj_ (idempotent)
+        // TODO Monday — ensure `room` is a key in adj_ (idempotent)
+        // touch the key
+        // a new room will be created & be given an empty door list
+        // Python -> adj_.setdefault(room, [])
+        adj_[room];
+        // alternative...
+        // if (!adj_.count(room)) adj_[room] = {};
+        // DON'T do this...
+        // adj_[room] = {}; <-- unconditionally wipe
     }
 
     // Add an UNDIRECTED edge between `a` and `b`: make sure both rooms exist,
@@ -214,7 +222,12 @@ public:
     //     adj_[b].push_back(a);
     // Stub is a no-op, so no edges exist and phases 2–6 FAIL.
     void connect(const std::string& a, const std::string& b) {
-        (void)a; (void)b;   // TODO Monday — add BOTH directions of an undirected edge
+        // TODO Monday — add BOTH directions of an undirected edge
+        addRoom(a);
+        addRoom(b);
+        // attach!
+        adj_[a].push_back(b); // a's door list to get b (to the end)
+        adj_[b].push_back(a); // vice versa
     }
 
     // Return the rooms directly connected to `room` (a copy of its adjacency
@@ -232,8 +245,11 @@ public:
     //     return it->second;
     // Stub returns {}, so phases 3–6 FAIL.
     std::vector<std::string> neighbors(const std::string& room) const {
-        (void)room;
-        return {};   // TODO Monday — return room's adjacency list (find, not [])
+        // TODO Monday — return room's adjacency list (find, not [])
+        auto it = adj_.find(room); // look up the room; find(), not[]
+        if (it == adj_.end()) return {}; // not on the map
+        return it->second; // that room's door list (handed back as copy)
+                           // Python --> adj_:get(room)
     }
 
     // ----- Wednesday: cross it breadth-first (reuse the Queue) --------
@@ -262,8 +278,33 @@ public:
     //     return false;
     // Stub returns false, so phase 4 FAILs.
     bool reachable(const std::string& from, const std::string& to) const {
-        (void)from; (void)to;
-        return false;   // TODO Wednesday — BFS from `from`, visited set, find `to`
+        // TODO Wednesday — BFS from `from`, visited set, find `to`
+        // is either not on the map?
+        if (!hasRoom(from) || !hasRoom(to)) return false;
+        // rooms found that I have not explored yet (floor 7)
+        Queue<std::string> frontier;
+        // every room that has joined our line
+        std::unordered_set<std::string> visited;
+        // the starting point joins the line
+        frontier.enqueue(from); 
+        visited.insert(from);
+        // while there's still someone in line
+        while (!frontier.empty()) {
+            // peek at the oldest item in the line
+            const std::string here = frontier.front();
+            // take it off
+            frontier.dequeue();
+            if (here == to) return true; // target hit
+            for (const std::string& next : neighbors(here)) {
+                // every room one door from this location
+                // have I seen it before?
+                if (!visited.count(next)) {
+                    visited.insert(next);
+                    frontier.enqueue(next);
+                }
+            }
+        }
+        return false;
     }
 
     // Return the rooms in BREADTH-FIRST visit order from `start` — start, then
@@ -289,8 +330,26 @@ public:
     //     return order;
     // Stub returns {}, so phase 5 FAILs.
     std::vector<std::string> bfsOrder(const std::string& start) const {
-        (void)start;
-        return {};   // TODO Wednesday — BFS visit order, each room once
+        // TODO Wednesday — BFS visit order, each room once
+        std::vector<std::string> order; // our rooms in the order we visited
+        if (!hasRoom(start)) return order; // empty walk / unknown room
+        Queue<std::string> frontier;
+        std::unordered_set<std::string> visited;
+        frontier.enqueue(start); 
+        visited.insert(start);
+        while (!frontier.empty()) {
+            // peek at the oldest room
+            const std::string here = frontier.front(); 
+            frontier.dequeue();
+            order.push_back(here); // record visit
+            for (const std::string& next : neighbors(here)) {
+                if (!visited.count(next)) {
+                    visited.insert(next);
+                    frontier.enqueue(next);
+                }
+            }      
+        }
+        return order;
     }
 
     // ----- Friday: cross it depth-first (reuse the Stack) ------------
@@ -324,8 +383,26 @@ public:
     //     return order;
     // Stub returns {}, so phase 6 FAILs.
     std::vector<std::string> dfsOrder(const std::string& start) const {
-        (void)start;
-        return {};   // TODO Friday — DFS visit order over the Stack, each room once
+        // TODO Friday — DFS visit order over the Stack, each room once
+        std::vector<std::string> order;
+        if (!hasRoom(start)) return order;
+
+        Stack<std::string> frontier;
+        std::unordered_set<std::string> visited;
+        frontier push(start);
+        while (!frontier.empty()) {
+            const std::string here = frontier.top();
+            frontier.pop();
+            if (visited.count(here)) continue; // pushed twice; already visited
+            visited.insert(here);
+            order.push_back(here); // record on VISIT (pop)
+            for (const std::string& next : neighbors(here)) {
+                if (!visited.count(next)) {
+                    frontier.push(next);
+                }
+            }
+        }
+        return order;
     }
 
 private:
