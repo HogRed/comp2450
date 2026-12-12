@@ -288,7 +288,7 @@ two rotations. A full AVL implementation adds three things your floor leaves out
   the other side. One rotation at the top does not fix it. The full AVL first rotates
   **left at the child**, which turns the zig-zag into a straight line, then rotates
   **right at the node**. This is a **double rotation**. The **right-left** case is its
-  mirror: a right rotation at the child, then a left rotation at the node. You can spot a
+  mirror. You can spot a
   zig-zag when the node's balance factor and its heavy child's balance factor have
   opposite signs.
 
