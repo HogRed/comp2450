@@ -164,11 +164,6 @@ several errors, read the first one first; later errors are often knock-on effect
 Copy the whole message from the **Output** window. The Error List shows only the one-line
 summary, without the context lines that lead back to your code.
 
-**An empty vector wouldn't help.** Change line 22 to `std::vector<Rune> runes;` and the
-error is identical, even though the loop could never run. Stamping happens at compile time,
-and the compiler checks the whole stamped body for that `T`. It doesn't know, or care,
-what values will be in the vector at run time.
-
 ---
 
 ## 3. Class templates and stamping
