@@ -37,9 +37,8 @@ Three things in that contract are worth slowing down for.
 real entry, and it has a built-in "nothing" value. A function that returned a `Monster` by
 value would have no honest way to say "not found."
 
-**"Pre: none."** Linear search makes no assumptions about order. Sorted, shuffled,
-reversed: it doesn't care, because it looks at everything. Hold on to that; it is the
-whole difference between this function and the next two.
+**"Pre: none."** Linear search makes no assumptions about order, because it looks at
+everything. That is the whole difference between this function and the next two.
 
 **"O(n) worst case."** Count the comparisons. If the name you want is first, you do one.
 If it is last, or not there at all, you do `n`, one per entry. ODS §1.5 says a worst-case
@@ -124,9 +123,10 @@ vector. Either a half-open range or a check before you subtract avoids it. Pick 
 deliberately.
 
 Your real search compares `std::string` names, not integers. The `<` operator on strings
-compares them alphabetically, character by character, so `"Goblin" < "Lich"` is true. It is
-also case-sensitive (every capital sorts before every lowercase letter), and `"goblin"` is
-not `"Goblin"`, which is why `search goblin` fails this week.
+compares them alphabetically, character by character, so a `std::string` holding Goblin is
+less than one holding Lich. (Two bare quoted literals are `const char*` pointers, so `<`
+compares addresses, not text.) It is also case-sensitive (every capital sorts before every
+lowercase letter), which is why `search goblin` fails this week.
 
 ---
 
@@ -156,7 +156,7 @@ scan every cell instead: 44 is at index 2
 The very first probe sees 14, concludes 44 must be to the right, and discards indices 0
 through 7. The 44 at index 2 is thrown away on probe one and never looked at again. The
 search then works correctly on the half it kept and reports, confidently, that 44 doesn't
-exist. No crash, no error: just a false answer.
+exist.
 
 <div class="callout lore" markdown="1">
 <p class="callout-title">The Unsorted Lich</p>
@@ -179,10 +179,11 @@ right after loading it and before you can type a single command:
 ```
 
 Notice who is responsible. `binarySearch` states a precondition ("bestiary MUST be sorted
-ascending by name"), and the *caller* keeps it. While you're learning, it is worth having
-the search check for itself: `std::is_sorted` from `<algorithm>` can check the vector, and
-an `assert` will stop the program loudly instead of letting it lie quietly. Lab question 4
-asks you to remove the sort and watch the lie happen in the real game.
+ascending by name"), and the *caller* keeps it. To check it while learning, do it *once*,
+in `main.cpp` right after `sortBestiary(bestiary);`: an `assert` around `std::is_sorted`
+(from `<algorithm>`), given a comparison that orders two monsters by name, since `Monster`
+has no `<` of its own. Never put that check inside the search: it scans every entry, so it
+would make binary search `O(n)`. Lab question 4 has you remove the sort and watch the lie.
 
 ---
 
@@ -310,13 +311,10 @@ not what the numbers are:
   better Big-O wins *for large enough n*, not necessarily for every n. At `N = 10`, the
   constants are most of the cost.
 
-For lab question 2, look for the first `N` where the ratio between the columns stops
-being small and starts growing with every row.
-
 Lab question 5 asks about iterative versus recursive. They make the same comparisons, so
 any difference comes from the constants: each recursive call has to set up and tear down a
-stack frame, and a loop doesn't. Both are `O(log n)`, so whatever gap you see should stay
-roughly constant as `N` grows.
+stack frame, and a loop doesn't. That overhead is paid once per level, so the gap grows
+slowly with `log N`, but the *ratio* between the two columns should stay roughly constant.
 
 ---
 
