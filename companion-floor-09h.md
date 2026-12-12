@@ -283,14 +283,9 @@ two rotations. A full AVL implementation adds three things your floor leaves out
   and each rotation. That keeps each rebalance `O(1)` and each insert `O(log n)`.
 - **The zig-zag cases.** Suppose a node is left-heavy, but its left child is heavier on its
   *right*, so the path to the deepest key goes left and then right. This is the
-  **left-right** case. The keys that make the node too tall are in the middle subtree
-  (`b` in section 4's picture), and a right rotation at the node only moves `b` across to
-  the other side. One rotation at the top does not fix it. The full AVL first rotates
-  **left at the child**, which turns the zig-zag into a straight line, then rotates
-  **right at the node**. This is a **double rotation**. The **right-left** case is its
-  mirror. You can spot a
-  zig-zag when the node's balance factor and its heavy child's balance factor have
-  opposite signs.
+  **left-right** case, and it has a mirror image. A full AVL repairs a zig-zag with a
+  **double rotation**: two rotations instead of one. You can spot a zig-zag when the node's
+  balance factor and its heavy child's balance factor have opposite signs.
 
 All of this is short to describe and fiddly to get right, especially for removal.
 
@@ -300,7 +295,7 @@ All of this is short to describe and fiddly to get right, especially for removal
 
 The C++ standard requires `std::set` and `std::map` to insert, erase and find in `O(log n)`
 time, and the common standard libraries (MSVC's, GCC's libstdc++ and Clang's libc++) all
-meet that with a **red-black tree**. That is the structure in ODS §9.2: a different
+meet that with a **red-black tree**. That is the family ODS §9.2 builds: a different
 balance rule from AVL, still kept with rotations. Its height bound is a little looser, at
 most 2 log₂ n against AVL's 1.44 log₂ n, but it is still logarithmic.
 

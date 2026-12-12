@@ -159,7 +159,7 @@ Read it in three passes.
    broken.
 
 In your project the shape is the same, just spread across files: the error names a line in
-a header such as `Search.h`, and the context names a line in `main.cpp`. When there are
+one of your headers, and the context names the line that called it. When there are
 several errors, read the first one first; later errors are often knock-on effects of it.
 Copy the whole message from the **Output** window. The Error List shows only the one-line
 summary, without the context lines that lead back to your code.
@@ -213,8 +213,8 @@ Box<int> objects made:         2
 Box<std::string> objects made: 1
 ```
 
-`Box` on its own is not a type; you can't declare a variable of type `Box`. `Box<int>` is a
-type, and so is `Box<std::string>`. The compiler stamps each the first time the program
+`Box` on its own is not a type; it is the mold. `Box<int>` is a type, and so is
+`Box<std::string>`. The compiler stamps each the first time the program
 needs it: `Box<int>` at the line declaring `gold`, `Box<std::string>` at the line declaring
 `scroll`. The `made` counter proves they are separate classes. A `static` member belongs to
 the class, not to any one object, and each stamped class has its own: two `Box<int>`
@@ -224,9 +224,8 @@ inside the class.)
 Two details matter for `Bag<T>`:
 
 - **Member functions are stamped only when used.** This program never calls `put` on a
-  `Box<std::string>`, so that member function is never stamped. Declaring a `Bag<int>` is
-  fine for the same reason; an error appears only when some code needs a body that `int`
-  can't satisfy.
+  `Box<std::string>`, so that member function is never stamped. An error appears only when
+  some code needs a body that its `T` can't satisfy.
 - **`typename` before a dependent type.** Inside the template, `std::vector<T>::iterator`
   depends on `T`, and until `T` is known the compiler can't tell whether that name is a type
   or a value. `typename` tells it "this is a type":
@@ -403,9 +402,8 @@ at(7) threw std::out_of_range: invalid vector subscript
 
 The text of `what()` here is Microsoft's; other compilers word it differently. The type,
 `std::out_of_range`, is guaranteed everywhere. `chest[7]` is **undefined behaviour**: the
-program may print garbage, crash, or appear to work, and one run that "worked" proves
-nothing about the next. The check costs one comparison per call, and the starter says when
-each one fits:
+program may print garbage, crash, or appear to work. The check costs one comparison per
+call, and the starter says when each one fits:
 
 <!-- starter: project/floor-03-starter/hero/Bag.h -->
 ```cpp
@@ -436,13 +434,7 @@ the player what went wrong:
             }
 ```
 
-**Why `catch (...) { }` is worse than no catch at all.** With no catch, a failure is loud:
-the program stops, and you know something went wrong. An empty catch-all swallows every
-exception, including ones you never anticipated, and execution carries on as if the command
-had succeeded. The command does nothing, half-finished work stays half-finished, and there
-is no message to debug from. It would even hide the starter's safety net: each unwritten
-`Bag` method throws a `std::logic_error` naming itself. A crash tells you there is a bug.
-The empty handler hides it and leaves a program that is quietly wrong.
+**Never write `catch (...) { }` with an empty body.** Lab question 3 has you find out why.
 
 ---
 

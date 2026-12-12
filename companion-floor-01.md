@@ -83,8 +83,8 @@ search for 20 in the sorted array
 ```
 
 Read the `lo` and `hi` columns. The range in play goes 15 cells, then 7, then 3, then 1.
-Four probes, whether the answer is found or not. A linear search for 44 would have checked
-eleven cells.
+Here both searches took four probes, and with fifteen cells no search needs more than four
+(a hit can come sooner). A linear search for 44 would have checked eleven cells.
 
 That four is not a coincidence. ODS §1.3.1 describes the logarithm as the number of times
 you can divide by 2 before you're down to one, and uses binary search as its example: with
@@ -125,8 +125,9 @@ deliberately.
 Your real search compares `std::string` names, not integers. The `<` operator on strings
 compares them alphabetically, character by character, so a `std::string` holding Goblin is
 less than one holding Lich. (Two bare quoted literals are `const char*` pointers, so `<`
-compares addresses, not text.) It is also case-sensitive (every capital sorts before every
-lowercase letter), which is why `search goblin` fails this week.
+compares addresses, not text.) String comparison is also case-sensitive: `==` treats
+`goblin` and `Goblin` as different strings, which is why `search goblin` fails this week in
+every search, linear included.
 
 ---
 
@@ -298,7 +299,7 @@ make each search work hardest. The sort happens once, outside the timed part.
 The floor page shows two example rows for `N = 10,000`. Your own numbers will be
 different, and in Visual Studio's default Debug build they will be much bigger. That
 doesn't matter, and ODS §1.3.3 explains why. A real running time depends on constants (how
-fast this machine compares two strings, how much a function call costs) that change from
+fast this machine compares two strings, which compiler settings built the program) that change from
 machine to machine and build to build. Big-O deliberately drops those constants and keeps
 the *growth*. So read your table by asking how each column *changes* as `N` goes up by ten,
 not what the numbers are:
@@ -308,13 +309,9 @@ not what the numbers are:
   only about three probes. That is `O(log n)`.
 - **At small `N`** the gap is small, and on some machines linear may even win. ODS §1.3.3
   makes the same point with its 15n versus 2n log n comparison: the algorithm with the
-  better Big-O wins *for large enough n*, not necessarily for every n. At `N = 10`, the
-  constants are most of the cost.
+  better Big-O wins *for large enough n*, not necessarily for every n.
 
-Lab question 5 asks about iterative versus recursive. They make the same comparisons, so
-any difference comes from the constants: each recursive call has to set up and tear down a
-stack frame, and a loop doesn't. That overhead is paid once per level, so the gap grows
-slowly with `log N`, but the *ratio* between the two columns should stay roughly constant.
+Lab question 5 asks you to explain iterative vs recursive from your own table.
 
 ---
 

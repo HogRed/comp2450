@@ -81,7 +81,7 @@ Your starter says exactly that:
 
 Be careful translating the book line by line. Your comparator answers only "does `a` come
 before `b`?" (section 3), so it can't hand you a 0 for a tie. Before you write that one
-line, ask which of the two comparator calls is false when the front elements are equal.
+line, ask which half your `else` takes from when the front elements are equal.
 
 The rest of ODS §11.1.1 carries over unchanged: about log₂ n levels of halving, `O(n)`
 merging work per level, `O(n log n)` in every case. The scratch buffer is what makes merge
@@ -150,8 +150,8 @@ by a ratio of slightly more than 2, which is `n log n`. The starter's warning:
 
 The middle element isn't bulletproof. An input could be built so that every middle is a bad
 pivot, and then the worst case is still `O(n²)`. It does defeat sorted and reverse-sorted
-data, which is the shape real inventories tend to have. The `benchmark sort --sorted` rows in
-lab question 3 on the floor page show the same staircase in real time.
+data, which is the shape real inventories tend to have. The `benchmark sort --sorted --bad-pivot` rows
+in lab question 4 on the floor page show the same staircase in real time.
 
 <div class="callout lore" markdown="1">
 <p class="callout-title">The Pivot Wraith</p>
@@ -307,4 +307,5 @@ You should be able to answer each of these in one sentence:
 ---
 
 *Code and figures quoted from* Open Data Structures (in C++) *by Pat Morin are used under [CC BY](https://opendatastructures.org/); see [opendatastructures.org](https://opendatastructures.org/).*
+
 *These Field Notes are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*

@@ -164,7 +164,7 @@ int main() {
     int limit = 3;
     auto under = std::find_if(bells.begin(), bells.end(),
                               [limit](int n) { return n < limit; });
-    std::cout << "first below " << limit << ": " << *under << "\n";
+    if (under != bells.end()) std::cout << "first below " << limit << ": " << *under << "\n";
 
     std::cout << "distance(begin, end): "
               << std::distance(bells.begin(), bells.end()) << "\n";
@@ -185,8 +185,8 @@ distance(begin, end): 5
 The "by hand" block is what a **range-based `for`** means. The compiler calls `begin()` and
 `end()` once each, then loops while `first != last`, doing `*first` for the loop variable
 and `++first` after each pass. Any type whose `begin()` and `end()` return something with
-`!=`, prefix `++` and `*` works in a range-`for`. (With `const auto& s`, the loop variable is a reference
-to `*first` rather than a copy.)
+`!=`, prefix `++` and `*` works in a range-`for`. (Written `for (const int& n : bells)`, the
+loop variable would be a reference to `*first` rather than a copy.)
 
 ---
 
@@ -266,7 +266,7 @@ everything the rungs below it can, plus more:
 
 | Category | Adds | Examples |
 |---|---|---|
-| **input** | read `*it`, `++it`, `==` / `!=`; one pass only | `std::istream_iterator`, `Countdown::iterator` |
+| **input** | read `*it`, `++it`, `==` / `!=`; only one pass guaranteed | `std::istream_iterator`, `Countdown::iterator` |
 | **forward** | many passes: copies of an iterator walk the same elements, and equal iterators refer to the same element | `std::forward_list` |
 | **bidirectional** | `--it` | `std::list`, `Chain<T>` |
 | **random access** | jumps in O(1): `it + n`, `it - n`, `it2 - it1`, `it[n]`, `<` | `std::vector`, `Bag<T>`, raw pointers |
@@ -414,8 +414,8 @@ Use the same three passes as for any template error:
    the call. The error is reported inside `<algorithm>`, but the library isn't wrong. It
    was handed an iterator from too low a rung.
 
-The second error, `C2672`, is a knock-on effect of the first. (Sorting the inventory *does*
-compile: a `Bag`'s iterator is random access.)
+The second error, `C2672`, is a knock-on effect of the first. (Sorting a `Bag<int>` *does*
+compile: its iterator is random access.)
 
 ---
 
@@ -433,7 +433,7 @@ compile: a `Bag`'s iterator is random access.)
 | `3 in xs` | `std::find(b, e, 3) != e` | |
 | `next((x for x in xs if x < 3), None)` | `std::find_if(b, e, [](int x) { return x < 3; })` | `None` there, `e` here, means "no match". |
 | `range(5, 0, -1)` | `Countdown(5)` | Both count without storing their numbers. |
-| a generator | an input iterator | One pass only; once consumed, it's gone. |
+| a generator | an input iterator | Only one pass is guaranteed; a generator is gone once consumed. |
 
 ---
 
