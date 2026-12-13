@@ -345,29 +345,6 @@ main{ position:relative; z-index:1; }
 .legend-row .wt{ font-family:var(--display); font-weight:700; font-size:1.35rem; color:var(--gold-br); }
 
 /* =====================================================================
-   12. BOSS FIGHTS (exams)
-   ===================================================================== */
-/* three wardens across the top, the final descent spanning beneath them */
-.boss-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-.boss{ padding:22px 22px 20px; transition:.22s; }
-.boss:hover{ transform:translateY(-3px); border-color:var(--ember); }
-.boss-top{ display:flex; align-items:center; gap:13px; margin-bottom:14px; }
-.boss-sigil{ width:46px; height:46px; flex:none; display:grid; place-items:center; border-radius:10px; background:rgba(194,80,42,.1); border:1px solid rgba(194,80,42,.4); }
-.boss-sigil .ic{ width:26px; height:26px; color:var(--ember-br); }
-.boss .numeral{ font-family:var(--mono); font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ember-br); }
-.boss h3{ font-family:var(--display); font-weight:700; font-size:1.22rem; margin:2px 0 0; color:var(--ink); }
-.boss .tests{ color:var(--ink-dim); font-size:1rem; margin:0 0 14px; }
-.hpbar{ height:7px; border-radius:6px; background:var(--bg-2); border:1px solid var(--line-soft); overflow:hidden; }
-.hpbar i{ display:block; height:100%; background:linear-gradient(90deg,var(--ember),var(--ember-br)); width:0; transition:width 1.1s ease; }
-.hplabel{ font-family:var(--mono); font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin-top:7px; }
-/* final boss spans the row and goes crimson */
-.boss.final{ grid-column:1 / -1; background:linear-gradient(180deg, #241310, var(--panel)); border-color:var(--crimson); }
-.boss.final .boss-sigil{ background:rgba(158,51,38,.18); border-color:rgba(158,51,38,.55); }
-.boss.final .boss-sigil .ic, .boss.final .numeral{ color:#e07a55; }
-.boss.final .hpbar i{ background:linear-gradient(90deg,var(--crimson),var(--ember-br)); }
-.boss-note{ text-align:center; color:var(--ink-faint); font-style:italic; font-size:.97rem; margin-top:22px; }
-
-/* =====================================================================
    13. THE ARMORY (data structures)
    ===================================================================== */
 .armory-label{ font-family:var(--mono); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin:6px 0 14px; display:flex; align-items:center; gap:10px; }
@@ -501,7 +478,6 @@ main{ position:relative; z-index:1; }
 @media (max-width:880px){
   .prov-grid,.loot-grid,.map-card,.npc{ grid-template-columns:1fr; }
   .inv-grid{ grid-template-columns:repeat(2,1fr); }
-  .boss-grid{ grid-template-columns:1fr; }
   .donut-wrap{ width:260px; height:260px; }
   .npc .portrait{ width:200px; margin-inline:auto; }
   .map-svg{ margin-inline:auto; }
@@ -509,7 +485,6 @@ main{ position:relative; z-index:1; }
 @media (max-width:520px){
   body{ font-size:18px; }
   .inv-grid{ grid-template-columns:repeat(2,1fr); }
-  .boss-grid{ grid-template-columns:1fr; }
   .contact{ grid-template-columns:1fr; gap:3px 0; }
   .contact dt{ margin-top:10px; }
   .hero .torch-row{ gap:44px; }
@@ -541,7 +516,6 @@ main{ position:relative; z-index:1; }
       <a href="#provisions">Provisions</a>
       <a href="#skills">Skill Tree</a>
       <a href="#loot">Loot</a>
-      <a href="#bosses">Wardens</a>
       <a href="#armory">Armory</a>
       <a href="#map">Floor Plan</a>
       <a href="#guide">Guide</a>
@@ -570,7 +544,6 @@ main{ position:relative; z-index:1; }
       <section id="provisions" class="floor reveal"></section>
       <section id="skills" class="floor reveal"></section>
       <section id="loot" class="floor reveal"></section>
-      <section id="bosses" class="floor reveal"></section>
       <section id="armory" class="floor reveal"></section>
       <section id="map" class="floor reveal"></section>
       <section id="guide" class="floor reveal"></section>
@@ -630,7 +603,7 @@ main{ position:relative; z-index:1; }
       title:    "Data Structures &amp; Algorithms",
       courseCode: "Fall 2026 · Harding University",
       subtitle: "Build the data structures. Tame the Big-O. Survive the boss fights.",
-      chips:    ["C++", "MWF · 10:00–10:50 a.m.", "Science 200", "3 credit hours", "ZyBook required"],
+      chips:    ["C++", "MWF · 10:00–10:50 a.m.", "Science 200", "3 credit hours", "Free textbook: ODS"],
       enter:    "Begin the descent"
     },
 
@@ -646,9 +619,9 @@ main{ position:relative; z-index:1; }
       eyebrow: "Provisions", icon: "ic-key", title: "What You Carry In",
       intro: "Required gear for the expedition — and the skills you bring from your last one.",
       materials: [
-        { icon:"ic-book", name:"ZyBook — HARDING COMP 2450", desc:"Required. Weekly readings, the participation &amp; challenge activities that carry 10% of your grade, and the <b>zyLabs</b> — the key to the ZyBook Pact. Registration instructions and all due dates are in Canvas." },
+        { icon:"ic-book", name:"Open Data Structures (in C++)", desc:"Required, and free. Pat Morin's textbook, openly licensed under CC BY, read online at <a href=\"https://opendatastructures.org/ods-cpp/\">opendatastructures.org/ods-cpp</a>. Every floor's reading comes from it, and some floors add our own <b>Field Notes</b> on the course site." },
         { icon:"ic-gear", name:"Visual Studio (Community edition)", desc:"Free. Install the <b>Desktop development with C++</b> workload — its compiler is what we build every floor with in class. g++ (MinGW or WSL) works too if you prefer it, but demos follow Visual Studio." },
-        { icon:"ic-scroll", name:"Canvas", desc:"Every lab, project milestone, and take-home warden is submitted through Canvas." }
+        { icon:"ic-scroll", name:"Canvas", desc:"Every lab and project milestone is submitted through Canvas." }
       ],
       // The C++ topics students should already know.
       prereqs: ["Data types","Conditions &amp; loops","Functions","Vectors","Multi-dimensional arrays","Classes","Pointers","Dynamic memory","Files"],
@@ -677,27 +650,11 @@ main{ position:relative; z-index:1; }
       intro: "Your final grade, by the numbers. Tap a wedge to inspect it.",
       // color keys map to CSS variables defined at the top of the file
       items: [
-        { name:"Labs &amp; Semester Project", sub:"The Dungeon Crawler",   weight:40, color:"--gold",    desc:"Hands-on labs plus the semester-long text-based dungeon crawler you build module by module. Labs and project work may be done in pairs." },
-        { name:"Warden Fights",             sub:"Three Midterm Exams",    weight:30, color:"--ember",   desc:"Three wardens guard the depths — each a code-along: build the encounter with the recorded Warden videos and submit your code." },
-        { name:"Final Descent",             sub:"The Cumulative Final",   weight:15, color:"--crimson", desc:"One last encounter covering the full journey — and the one grade you can earn outright before you ever sit it. See <b>The ZyBook Pact</b> in the Code of the Dungeon." },
-        { name:"ZyBook Activities",         sub:"Participation &amp; Challenge", weight:10, color:"--moss", desc:"Weekly participation and challenge activities completed in the ZyBook, due on the dates posted in Canvas. Scored on completion — <b>both</b> kinds must reach 100%, and whatever you leave unfinished comes out of this 10%. The <b>zyLabs</b> are a separate matter: they are completion-based and carry no grade weight anywhere — their only reward is <b>The ZyBook Pact</b>." },
+        { name:"Labs &amp; Semester Project", sub:"The Dungeon Crawler",   weight:45, color:"--gold",    desc:"Hands-on labs plus the semester-long text-based dungeon crawler you build module by module. Labs and project work may be done in pairs." },
+        { name:"Weekly Quizzes",            sub:"Monday Paper Quizzes",   weight:25, color:"--ember",   desc:"Fourteen short paper quizzes, one at the start of each Monday's class from Week 2 on, each on the previous week's reading. Every quiz counts." },
+        { name:"Final Descent",             sub:"The Cumulative Final",   weight:25, color:"--crimson", desc:"One last encounter covering the full journey — the whole dungeon, Floor 0 through Floor 12. Individual and closed-book; the date and time will be announced in class." },
         { name:"Professionalism",           sub:"Attendance &amp; Engagement",   weight:5,  color:"--gold-deep", desc:"Showing up, on time, ready to write code with the rest of us — attendance, participation in the in-class programming, and carrying your share of pair and group work." }
       ]
-    },
-
-    /* --- WARDEN FIGHTS (exams). Names and coverage MUST match the wardens
-           on the course site (_floors/warden-0N.md); exact dates live on the
-           Floor Plan so there is only one place to keep a calendar current. --- */
-    bosses: {
-      eyebrow: "Warden Fights", icon: "ic-skull", title: "What Guards the Depths",
-      intro: "Three wardens and a final descent stand between you and victory.",
-      list: [
-        { numeral:"Warden I",   name:"Warden of the Foundations",  tests:"Floors 0–3 — ADTs, searching &amp; Big-O, sorting, templates &amp; exceptions", hp:60 },
-        { numeral:"Warden II",  name:"Warden of the Middle Gates", tests:"Floors 4–7 — linked lists, iterators, stacks &amp; queues",                    hp:78 },
-        { numeral:"Warden III", name:"Warden of the Trees",        tests:"Floors 8–11 — trees, BSTs, balancing, sets &amp; maps, hash tables",           hp:90 }
-      ],
-      final: { numeral:"The Final Descent", name:"The Final Descent", tests:"Everything — the full dungeon, Floor 0 through Floor 12", hp:100 },
-      note: "Each warden is a code-along: build the encounter with the recorded Warden videos and submit your code. The three wardens are worth 30% combined; the Final Descent is worth 15% — and can be earned outright under the ZyBook Pact. Warden dates and coverage are posted on the Floor Plan; the date and time of the Final Descent will be announced in class."
     },
 
     /* --- THE ARMORY (data structures). Three tiers, and the distinction is
@@ -729,9 +686,9 @@ main{ position:relative; z-index:1; }
       // Named in the course but never implemented — listed so the promise the
       // syllabus makes matches what the floors actually deliver.
       surveyed: [
-        { icon:"ic-pyramid", name:"Heaps &amp; Priority Queues", desc:"You will name the priority-queue ADT on Floor 0 and know what it is for — always surface the min or the max. Building the heap underneath it is ZyBook Chapter 9, which this descent does not open." },
+        { icon:"ic-pyramid", name:"Heaps &amp; Priority Queues", desc:"You will name the priority-queue ADT on Floor 0 and know what it is for — always surface the min or the max. Building the heap underneath it is ODS Chapter 10, which this descent does not open." },
         { icon:"ic-tree",    name:"Balanced Trees",             desc:"On Floor 9½ you diagnose a leaning binary search tree and rotate it by hand — then reach for std::set rather than implement a full AVL tree." },
-        { icon:"ic-link",    name:"Tries",                      desc:"Prefix trees — part of the Chapter 8 reading, and worth knowing they exist, but not built in class." }
+        { icon:"ic-link",    name:"Tries",                      desc:"Prefix trees — ODS Chapter 13 opens with one, and they are worth knowing about, but they are not built in class." }
       ],
       techniques: "Your combat techniques throughout: <b>recursion</b>, <b>divide-and-conquer</b>, and <b>iteration</b> — sharpened on Floor 2, where you write <b>merge sort</b> and <b>quicksort</b> by hand before you are allowed to type <b>std::sort</b>."
     },
@@ -740,13 +697,13 @@ main{ position:relative; z-index:1; }
     map: {
       eyebrow: "The Floor Plan", icon: "ic-map", title: "Where We Go, Week by Week",
       heading: "The dungeon map lives on the course site",
-      body: "The week-by-week floor plan — readings, labs, and boss-fight dates — is kept current on the course site. Check there for the schedule.",
+      body: "The week-by-week floor plan — readings, labs, and quizzes — is kept current on the course site. Check there for the schedule.",
       url: "https://hogred.github.io/comp2450/",
       urlLabel: "Open the floor plan",
       meeting: [
         { icon:"ic-clock",  text:"MWF · 10:00–10:50 a.m. · Science 200" },
-        { icon:"ic-book",   text:"ZyBook readings track the map" },
-        { icon:"ic-scroll", text:"All work submitted through Canvas" }
+        { icon:"ic-book",   text:"ODS readings track the map" },
+        { icon:"ic-scroll", text:"Labs &amp; project work submitted through Canvas" }
       ]
     },
 
@@ -787,14 +744,13 @@ main{ position:relative; z-index:1; }
       eyebrow: "The Code of the Dungeon", icon: "ic-scroll", title: "Rules of the Realm",
       intro: "The fine print — attendance, integrity, accommodations, and more. Tap a scroll to unroll it.",
       policies: [
-        { title:"How Class Runs", body:"Each floor's lecture is <b>pre-recorded</b>. Watch it and do the assigned ZyBook reading <em>before</em> you arrive. Class time is not for re-reading the textbook to you — it is for writing code together, sometimes as a whole room, sometimes in pairs or small groups. Come having met the material once, and you will leave having used it." },
-        { title:"Grading Scale", body:"Your final grade is the weighted total shown in <b>Loot &amp; XP</b>, on the standard letter scale: <b>A</b> 90–100, <b>B</b> 80–89, <b>C</b> 70–79, <b>D</b> 60–69, <b>F</b> below 60. Individual assignments may be worth different rubric point totals, but every score is normalized to a 100-point scale in Canvas, and your course grade is weighted by the assignment categories in <b>Loot &amp; XP</b> rather than by raw points. Grades are straight letters — there is no plus or minus. There is no extra credit — the points on that table are all the points there are. The one exception runs the other way: see <b>The ZyBook Pact</b> below." },
+        { title:"How Class Runs", body:"Each floor's lecture is <b>pre-recorded</b>. Watch it and do the assigned reading in <b>Open Data Structures</b> <em>before</em> you arrive — Monday's class opens with a short quiz on the previous week's reading. Class time is not for re-reading the textbook to you — it is for writing code together, sometimes as a whole room, sometimes in pairs or small groups. Come having met the material once, and you will leave having used it." },
+        { title:"Grading Scale", body:"Your final grade is the weighted total shown in <b>Loot &amp; XP</b>, on the standard letter scale: <b>A</b> 90–100, <b>B</b> 80–89, <b>C</b> 70–79, <b>D</b> 60–69, <b>F</b> below 60. Individual assignments may be worth different rubric point totals, but every score is normalized to a 100-point scale in Canvas, and your course grade is weighted by the assignment categories in <b>Loot &amp; XP</b> rather than by raw points. Grades are straight letters — there is no plus or minus. There is no extra credit — the points on that table are all the points there are." },
         { title:"Attendance &amp; Professionalism", body:"Attendance is required, and it is graded — it is the largest part of the 5% <b>Professionalism</b> component, along with arriving on time, taking part in the in-class programming, and carrying your share of pair and group work. You are allowed <b>three unexcused absences</b> in this 3-credit-hour class; each additional unexcused absence reduces your professionalism grade. If you have to miss for illness, a university-sponsored activity, or an emergency, email me — ahead of time when you can." },
-        { title:"Late Work", body:"<p><b>Assignments</b> are accepted up to two days past the deadline at a 20% penalty. Work submitted more than two days late is not accepted without prior arrangement.</p><p><b>ZyBook activities and exams are different</b> — the two-day window does not apply to them. Due dates for the participation and challenge activities are posted in Canvas. If something is going to keep you from one of those deadlines or from an exam, email me and we will see what can be extended. Ask before the deadline, not after.</p><p><b>The zyLabs have no weekly deadline at all</b> — for the Pact, they run to Friday, December 4 at 11:59 PM. See <b>The ZyBook Pact</b>.</p>" },
-        { title:"Missed Exams", body:"If you miss a warden fight or the Final Descent, email me to schedule a makeup. Do it as early as you can — and if you already know you will be away, email me <em>before</em> the exam rather than after it. <b>None of this applies if you have earned the ZyBook Pact</b> — sitting out a final you already earned outright is not a missed exam, and there is nothing to schedule." },
-        { title:"Submitting Work", body:"All labs, project milestones, and take-home warden work are submitted through <b>Canvas</b>. Everything you do inside the ZyBook — participation activities, challenge activities, and the zyLabs — is completed and scored there automatically, so there is nothing to submit for any of it." },
-        { title:"Collaboration &amp; Pair Work", body:"<p><b>Labs and the semester project may be done in pairs.</b> If you pair up, put both names on the submission, and be sure both of you can explain every line you turn in.</p><p><b>ZyBook work is individual work, always</b> — and the zyLabs especially, since doing them on your own is the whole condition of the ZyBook Pact below. <b>Warden fights and the Final Descent are individual work.</b></p><p>When you are not sure whether a particular collaboration is allowed, ask me before you do it rather than after.</p>" },
-        { title:"The ZyBook Pact", body:"<p>Finish the ZyBook's labs for the chapters we cover, on your own, and you never have to sit the final.</p><p>Precisely: complete <b>every zyLab in the chapters we cover in class to 100%</b>, working individually, by <b>Friday, December 4 at 11:59 PM</b>. Those are <b>Chapters 1–8 and 10–13</b>. The zyLabs in any other chapter — Chapter 9 (heaps and treaps), for one — do not count toward the Pact. Do that and your <b>Final Descent is recorded as 100%</b>, and sitting the exam becomes optional.</p><p><b>The zyLabs are yours to schedule.</b> They are not on the Canvas due-date calendar, and you are not held to the week we cover their chapter — work them on your own time, at whatever pace suits you, so long as every one that counts stands at 100% by that deadline. zyLabs check your code automatically, allow unlimited attempts, and are scored purely on <b>completion</b> — a zyLab is either finished or it is not. Reaching 100% asks for persistence, not brilliance.</p><p>Completion is read straight from the ZyBook report, so there is nothing to submit and nothing to ask me for.</p><p><b>Working them with anyone else forfeits the Pact.</b> This is the one piece of work in the course with no pair option, and the reason is simple — it stands in for an exam you would have sat alone.</p><p><b>Skipping them costs you nothing but the Pact.</b> They are completion-based, not a graded assignment, and they carry no weight in any category. Leave them undone and you simply sit the Final Descent alongside everyone else, for the 15% it is worth. The participation and challenge activities are a separate matter entirely: they carry their own 10% (see <b>Loot &amp; XP</b>), and they are graded that way whether or not you go after the Pact.</p><p>The offer is deliberately generous, and the reasoning is simple: a student who has worked every one of those zyLabs alone, all the way to 100%, has already written more code than the final was ever going to ask for.</p>" },
+        { title:"Late Work", body:"<p><b>Assignments</b> are accepted up to two days past the deadline at a 20% penalty. Work submitted more than two days late is not accepted without prior arrangement.</p><p>Quizzes and exams are not accepted late — see <b>Missed Quizzes &amp; Exams</b>.</p>" },
+        { title:"Missed Quizzes &amp; Exams", body:"If you miss a Monday quiz or the Final Descent, email me to schedule a makeup. Do it as early as you can — and if you already know you will be away, email me <em>before</em> the quiz or exam rather than after it." },
+        { title:"Submitting Work", body:"All labs and project milestones are submitted through <b>Canvas</b>. The weekly quizzes are taken on paper at the start of Monday's class, so there is nothing to submit for them." },
+        { title:"Collaboration &amp; Pair Work", body:"<p><b>Labs and the semester project may be done in pairs.</b> If you pair up, put both names on the submission, and be sure both of you can explain every line you turn in.</p><p><b>Quizzes and the Final Descent are individual and closed-book.</b></p><p>When you are not sure whether a particular collaboration is allowed, ask me before you do it rather than after.</p>" },
         { title:"Academic Integrity", body:"Cheating in all its forms is inconsistent with Christian faith and practice and will result in sanctions up to and including dismissal from the class with a failing grade." },
         { title:"Generative AI", body:"In this course, generative AI tools may be used for background reading and concept research with appropriate acknowledgment and citation, but not for any graded code. Contact your instructor if you are in doubt as to whether you are using generative AI tools appropriately in this course. You are responsible for checking facts, finding reliable sources, citing appropriately, and making a careful, critical examination of any work that you submit. Failure to acknowledge and cite the generative AI or using generative AI on assignments not approved for AI use is academically dishonest and constitutes a violation of Harding's Academic Integrity Policy." },
         { title:"Student Privacy &amp; Class Recordings", body:"<p>This course may involve audio/video recording of class sessions for educational purposes. By enrolling in this course, students consent to being recorded during class sessions, including their voice and image, when participating in class discussions or activities.</p><p><b>Student rights regarding recordings:</b></p><ul><li>Students have the right to review recordings in which they appear.</li><li>Recordings are considered educational records protected under FERPA.</li><li>Students may request accommodation if they have concerns about being recorded.</li><li>Recordings may not be shared, distributed, or posted by students without explicit written permission.</li></ul><p><b>Use of recordings.</b> Class recordings are for educational use only and may be used for students who missed class due to illness or emergency; student review of course material; accommodation purposes for students with documented disabilities; instructor review and course improvement; and, with student consent, in other sections or future offerings of the course.</p><p><b>Retention.</b> Recordings will be retained for 7 years and then permanently deleted unless required for disciplinary or legal proceedings.</p><p><b>Student-initiated recordings.</b> Students may not record class sessions without prior written consent from the instructor and all participants. Unauthorized recording may result in disciplinary action.</p>" },
@@ -1014,44 +970,6 @@ main{ position:relative; z-index:1; }
   }
 
   /* ===================================================================
-     RENDER: BOSS FIGHTS (exams)
-     =================================================================== */
-  function renderBosses(){
-    const b = CONFIG.bosses;
-    const card = (x, isFinal=false) => `
-      <div class="boss${isFinal ? " final" : ""} panel">
-        <div class="boss-top">
-          <div class="boss-sigil">${icon("ic-skull")}</div>
-          <div>
-            <div class="numeral">${x.numeral}</div>
-            <h3>${x.name}</h3>
-          </div>
-        </div>
-        <p class="tests">${x.tests}</p>
-        <div class="hpbar"><i data-hp="${x.hp}"></i></div>
-        <div class="hplabel">Threat level</div>
-      </div>`;
-
-    $("#bosses").innerHTML = head(b) +
-      `<div class="boss-grid">
-         ${b.list.map(x => card(x)).join("")}
-         ${card(b.final, true)}
-       </div>
-       <p class="boss-note">${b.note}</p>`;
-
-    // Fill the HP bars when scrolled into view.
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if(e.isIntersecting){
-          $("#bosses").querySelectorAll(".hpbar i").forEach(i => i.style.width = i.dataset.hp + "%");
-          io.disconnect();
-        }
-      });
-    }, { threshold:0.25 });
-    io.observe($("#bosses"));
-  }
-
-  /* ===================================================================
      RENDER: THE ARMORY (data structures)
      Clicking a tile shows its description in a shared "examine" readout.
      =================================================================== */
@@ -1254,7 +1172,6 @@ main{ position:relative; z-index:1; }
   renderProvisions();
   renderSkills();
   renderLoot();
-  renderBosses();
   renderArmory();
   renderMap();
   renderGuide();
