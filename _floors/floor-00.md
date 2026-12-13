@@ -64,7 +64,7 @@ Before **Friday**: §1.7 List of Data Structures — skim the summary tables for
 
 Read alongside the **[Floor 0 Field Notes]({{ site.baseurl }}/companion/floor-00/)**. They go deeper than
 class will on the vocabulary: the three terms, the eight ADTs (including the bag, which ODS
-never names), abstraction versus encapsulation, growth rates in plain English, and a
+leaves to an end-of-chapter exercise), abstraction versus encapsulation, growth rates in plain English, and a
 Python-to-C++ translation table. They explain why the reading matters to the game you're
 building, which is not the textbook's job. Monday's class is deliberately brief on this
 material because it's written down there.

@@ -77,8 +77,9 @@ rewriting the program around it.
 
 ODS §1.2.1–§1.2.4 define most of these formally, under the book's own names: a set is a
 `USet`, a sorted set is an `SSet`, and a dictionary is a `USet` of key–value `Pair`s. The
-bag it never names. This table is your reference card — one line each, plus something
-you've actually touched.
+bag gets no interface section of its own; it turns up only as an exercise (§1.8,
+Exercise 1.5). This table is your reference card — one line each, plus something you've
+actually touched.
 
 | ADT | The promise | You already know it as |
 |---|---|---|
