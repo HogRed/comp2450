@@ -196,7 +196,7 @@ Counter by:
 
 This floor ends the way every floor ends: with a short stack of paper questions in class — closed notes, closed laptop, answers in your own hand — drawn from everything this floor taught. If you did the reading, wrote the code, and can say *why* this week's work earns its place in the game, it takes ten minutes.
 
-And this check is the small one: the [Warden of the Middle Gates]({{ site.baseurl }}/floors/warden-02/) waits next week. It tests Floors 4 – 7 together.
+Past the Cisterns, the **Warden of the Middle Gates** waits in the dungeon at the second gate, and Floor 8 lies beyond it.
 </div>
 
 ---

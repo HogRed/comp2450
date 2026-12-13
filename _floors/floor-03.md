@@ -206,7 +206,7 @@ Counter by:
 
 This floor ends the way every floor ends: with a short stack of paper questions in class — closed notes, closed laptop, answers in your own hand — drawn from everything this floor taught. If you did the reading, wrote the code, and can say *why* this week's work earns its place in the game, it takes ten minutes.
 
-But first, [**Midterm 1**]({{ site.baseurl }}/floors/warden-01/) stands between you and Floor 4. The **Warden of the Foundations** tests Floors 0 – 3 together. Prepare for it.
+But the stair to Floor 4 is not yet open. In the dungeon, the **Warden of the Foundations** waits at the first gate, and Floor 4 lies beyond it.
 </div>
 
 ---
