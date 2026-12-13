@@ -4,7 +4,7 @@ floor_number: Floor 10
 order: 150
 flavor_quote: "A tree you must walk. A name you need only speak. The Hall keeps every name beside its meaning, and asks for nothing but the word."
 week: 13
-zybook: "Chapter 11 (Sets and Maps) — full chapter; class focus §11.1, §11.3–11.6"
+reading: "ODS §1.2.3, §1.2.4 (reread), §9.1, §9.2 (skim)"
 ---
 
 ## The briefing
@@ -28,9 +28,9 @@ For five floors you built containers on raw pointers — `Chain`, `Stack`, `Queu
 
 You will learn three things this week, and the first is a debt from last floor being *paid back to you*:
 
-1. **The balanced tree you studied is already in the box.** `std::set` and `std::map` are balanced search trees (red-black trees). Declare one, insert into it in any order you like, and it keeps itself sorted and shallow on every insert — the exact property you earned from an in-order walk on Floor 9 and proved the library guarantees on Floor 9½. The payoff, said plainly: the structure you spent a floor *not* finishing is one declaration away, finished and tested. *(That `std::set`/`std::map` order ascending because they are balanced trees is the connective tissue this course draws — the ZyBook describes the classes but does not frame them as "the balanced tree from Chapter 10." That link is ours.)*
+1. **The balanced tree you studied is already in the box.** `std::set` and `std::map` are balanced search trees (red-black trees). Declare one, insert into it in any order you like, and it keeps itself sorted and shallow on every insert — the exact property you earned from an in-order walk on Floor 9 and proved the library guarantees on Floor 9½. The payoff, said plainly: the structure you spent a floor *not* finishing is one declaration away, finished and tested. *(That `std::set`/`std::map` order ascending because they are balanced trees is the connective tissue this course draws — ODS never names the STL classes, but its §9.2 is the red-black tree underneath them. That link is ours.)*
 2. **A map is a set with a value bolted on.** A `std::set<std::string>` answers one question — *is this name present?* — in a single `count()` call, no loop. A `std::map<std::string, Monster>` answers a richer one — *given this name, hand me the whole record* — in a single `find()`. The thing Floor 9's `recall` did with a whole recursive descent is now one library call that returns a pointer to the value. You give up nothing you needed; you gain correctness, guaranteed balance, and far less code.
-3. **Iterating a map hands you `std::pair`s, and the key is `const`.** Walk a `std::map` with a range-based `for` and each step yields a `std::pair<const Key, Value>` — which C++17 lets you unpack with **structured bindings**: `for (const auto& [name, m] : registry.byName())`. The key half is `const` because the map's whole order depends on it; let someone edit a key in place and the tree would be filed wrong and silently broken. *(Structured bindings are a language feature, not a ZyBook section.)*
+3. **Iterating a map hands you `std::pair`s, and the key is `const`.** Walk a `std::map` with a range-based `for` and each step yields a `std::pair<const Key, Value>` — which C++17 lets you unpack with **structured bindings**: `for (const auto& [name, m] : registry.byName())`. The key half is `const` because the map's whole order depends on it; let someone edit a key in place and the tree would be filed wrong and silently broken. *(Structured bindings are a language feature, not something ODS covers.)*
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/registry-three-views.svg' | relative_url }}" alt="The same monster records, loaded from data/monsters.txt in file order (Goblin, Wraith, Skeleton, Bone Spider, and so on — not alphabetical), are fed into three standard containers. A std::map keyed by name comes out alphabetical: Bone Spider, Cave Troll, Cinder Bat. A std::set of distinct weaknesses collapses the duplicate fire, holy, blunt, light, water, slashing entries into six and keeps them sorted: blunt, fire, holy, light, slashing, water. A std::map from weakness to count records how many monsters share each: blunt 2, fire 6, holy 3, light 2, slashing 1, water 1. None were sorted by hand; std::set and std::map order on insert."/>
@@ -59,17 +59,19 @@ By the end of Floor 10 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 11, *Sets and Maps* — the whole chapter; class focus §11.1, §11.3–11.6)
+### Reading (ODS §1.2.3, §1.2.4, §9.1, §9.2 — sets, maps, and the tree underneath)
 
-This is new reading, and it is the chapter that lets you stop building. Read **all of Chapter 11**; the sections called out below are only where class lives. One section is special: **§11.2 *Implementing a set ADT with a BST*** is the chapter *showing you* the BST-backed set you spent Floors 9–9½ learning **not** to hand-roll. Read it as "here is what is under the hood I am choosing not to build" — `std::set` already *is* this. You implement none of it.
+**Read all of it.** This is the reading that lets you stop building: what a set and a map *promise*, and then a look at the balanced tree that keeps that promise inside `std::set` and `std::map`. You implement none of it.
 
-- Before **Monday** — §11.1 **"Set abstract data type (ADT)"**: what a set *is* — distinct elements, add/remove, membership, cardinality, subset, union/intersection/difference. Then §11.3 **"Set"** — the STL `set` class (`insert()`, `erase()`, `count()`, and what `insert()`/`erase()` return). *(The section is titled simply "Set"; in prose we write `std::set` for clarity, but cite it as titled.)*
-- Before **Wednesday** — §11.4 **"Map ADT"**: what a map/dictionary *is* — keys associated with values; insert (insert-or-*update*), get (returns a value or nothing). Then §11.5 **"Map"** — the STL `map` class (`emplace()`, `at()`, `count()`, and the `[]` operator with its **insert-on-access aside** — read that aside twice; it is this floor's monster).
-- Before **Friday** — §11.6 **"Pair"**: `std::pair`, `make_pair()`, `.first` / `.second` — the element type a map iterator hands you. (The chapter's own labs, §11.7 *LAB: Unique random integers (set)* and §11.8 *LAB: Student grades (map)*, are optional extra practice; our project supersedes them.)
+Before **Monday**: §1.2.3 The `USet` Interface — distinct elements, `add(x)` refuses a duplicate, `find(x)` answers *is it here?* That is a `std::set` with the order left out. Then reread §1.2.4 The `SSet` Interface from Floor 0: the same operations over elements that *can be compared*, which is why a sorted set comes out in order. ODS's `add`/`find` are `std::set`'s `insert`/`count`.
+Before **Wednesday**: §1.2.3 again, the last two paragraphs — the book builds a **map** out of a set of `Pair`s, each a *key* and a *value*, equal when their keys are equal, so you can find the value given only the key. That is `std::map`, and its `std::pair<const Key, Value>` is the book's `Pair`. Note the closing advice of §1.2.4, too: use the unsorted kind unless you truly need the order — Floor 11 takes it.
+Before **Friday**: the Chapter 9 opening — red-black trees are the search structure inside several implementations of the C++ Standard Template Library, height at most 2 log n, O(log n) worst case. Then §9.1 2-4 Trees up to Lemma 9.1 (every leaf at the same depth, so the height is logarithmic), and skim §9.2 `RedBlackTree` for its two properties and Figure 9.4. Skip the `addFixup`/`removeFixup` cases: that is exactly the code you are choosing not to write.
 
-> **The connective tissue, stated once.** The ZyBook describes `std::set` and `std::map` as classes; it does not tell you they are the balanced tree from Chapter 10. They are — red-black trees — which is *why* they come out sorted and stay shallow. That is the through-line of this whole stretch: Floor 9 built the tree, Floor 9½ proved order isn't enough without balance and that the library guarantees both, and Floor 10 is you finally reaching for it. When `weaknesses` and `names` print in alphabetical order this week with no sort in your code, that order *is* the balanced tree, doing on every insert what your in-order walk did once.
+> **The connective tissue, stated once.** ODS never mentions the STL: it does not teach `std::set`, `std::map` or `std::pair` as classes, and the `operator[]`-inserts-on-read trap is class material, not reading. What it *does* give you is the tree underneath them — §9.2's red-black tree — which is *why* they come out sorted and stay shallow. That is the through-line of this whole stretch: Floor 9 built the tree, Floor 9½ proved order isn't enough without balance and that the library guarantees both, and Floor 10 is you finally reaching for it. When `weaknesses` and `names` print in alphabetical order this week with no sort in your code, that order *is* the balanced tree, doing on every insert what your in-order walk did once.
 
-There are no pre-class videos beyond the chapter's own animations. Class is live coding all three days.
+The quiz at the start of next Monday's class covers this reading.
+
+There are no pre-class videos. Class is live coding all three days.
 
 ## In-class (MWF)
 
