@@ -58,7 +58,7 @@ public:
     // the whole point of Floor 11 made visible (see rehashIfNeeded).
     static constexpr std::size_t kInitialBuckets = 8;
 
-    // The load-factor trigger (ZyBook §12.4). When items / buckets exceeds this,
+    // The load-factor trigger (ODS §5.1). When items / buckets exceeds this,
     // rehashIfNeeded() doubles the bucket count so chains stay short.
     static constexpr double kMaxLoadFactor = 0.75;
 

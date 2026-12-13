@@ -9,7 +9,7 @@ You do not build a new tree this week — you **balance** the one you already ha
 All the new work is in `hero/BST.h`, which now ships as your **complete Floor 9 BST** (insert/find/inOrder/remove + the Rule of Three — all reference code) plus **five stubbed helpers**:
 
 - `balanceFactorOf`, `isBalancedFrom` — **Monday.** Measure balance. `balanceFactor()` is `signedHeight(left) - signedHeight(right)`; `isBalanced()` is true iff *every* node's balance factor is within `[-1, 1]` (the AVL invariant). `signedHeight()` is **provided** — it's like `height()` but an empty subtree counts as `-1`, one less than a leaf. That `-1` is the whole reason a three-node stick reads as unbalanced; if you reach for `height()` instead, a stick wrongly passes.
-- `rotateRight`, `rotateLeft` — **Wednesday.** The repair primitive (ZyBook §10.2). Four lines of pointer surgery that lift a child up and push the node down. The key property: a rotation does **not** change the in-order order, which is exactly why it can never break the BST.
+- `rotateRight`, `rotateLeft` — **Wednesday.** The repair primitive (ODS §7.2). Four lines of pointer surgery that lift a child up and push the node down. The key property: a rotation does **not** change the in-order order, which is exactly why it can never break the BST.
 - `rebalanceAt` — **Friday.** The decision: if a node is left-heavy, rotate right; if right-heavy, rotate left. `balanceRoot()` applies it once at the root.
 
 Also provided (you don't edit these):

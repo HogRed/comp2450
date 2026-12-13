@@ -4,7 +4,7 @@
 //
 // A user-defined exception. Inherits from std::exception so the standard
 //     try { … } catch (const std::exception& e) { std::cout << e.what(); }
-// pattern works out of the box. ZyBook §5.4 is the worked example; this
+// pattern works out of the box. The Floor 3 Field Notes walk through it; this
 // is the version we use in the game.
 //
 // We keep the entire class in this header (constructor inline, what()

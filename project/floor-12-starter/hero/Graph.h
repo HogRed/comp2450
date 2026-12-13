@@ -13,7 +13,7 @@
 // =====================================================================
 // What this class is — an adjacency-list graph of dungeon rooms (§13.3)
 // =====================================================================
-// An UNDIRECTED, UNWEIGHTED graph (ZyBook Ch 13). The rooms are VERTICES
+// An UNDIRECTED, UNWEIGHTED graph (ODS Ch. 12). The rooms are VERTICES
 // (§13.1); the passages between them are EDGES. "Undirected" means a door you
 // walk through you can walk back through, so every edge runs both ways
 // (§13.5 contrast). "Unweighted" means every passage costs one step, so the

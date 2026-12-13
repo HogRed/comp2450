@@ -6,7 +6,7 @@ Read [the public Floor 12 page](https://hogred.github.io/comp2450/floors/floor-1
 
 This is the **last floor of the dungeon** — the finale. For eleven floors every structure you built stored **items**: a `Bag` of monsters, a `Chain` of items, a `Stack` of undo-actions, a `Queue` of turns, a `Tree` of categories, a `BST` and a `HashTable` of monsters. The Labyrinth stores **none** of those. It stores the **connections** between rooms — which passage opens onto which. The data stopped being a list of things and became a **web of relationships**, and crossing that web is the last lesson of the descent: it was never about storing. It is about **connecting**.
 
-The structure is an **undirected, unweighted adjacency-list graph** (ZyBook Ch 13). The rooms are **vertices**; the passages between them are **edges**. *Undirected* means a door you walk through you can walk back through, so every edge runs both ways. *Unweighted* means every passage costs one step, so the **shortest path is the fewest doors** — the number of *hops* — which is exactly what **breadth-first search** finds for free.
+The structure is an **undirected, unweighted adjacency-list graph** (ODS Ch. 12). The rooms are **vertices**; the passages between them are **edges**. *Undirected* means a door you walk through you can walk back through, so every edge runs both ways. *Unweighted* means every passage costs one step, so the **shortest path is the fewest doors** — the number of *hops* — which is exactly what **breadth-first search** finds for free.
 
 And the finale does not build an eighth container. It **reaches back** for two you already built:
 

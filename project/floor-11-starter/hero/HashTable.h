@@ -82,7 +82,7 @@ public:
     // the whole point of the floor made visible (see rehashIfNeeded).
     static constexpr std::size_t kInitialBuckets = 8;
 
-    // The load-factor trigger (ZyBook §12.4). When items / buckets exceeds this,
+    // The load-factor trigger (ODS §5.1). When items / buckets exceeds this,
     // rehashIfNeeded() doubles the bucket count so chains stay short.
     static constexpr double kMaxLoadFactor = 0.75;
 
@@ -253,7 +253,7 @@ public:
 
     // ----- Friday: keep the whisper a whisper ------------------------
 
-    // If the load factor has crept above the threshold (ZyBook §12.4), DOUBLE
+    // If the load factor has crept above the threshold (ODS §5.1), DOUBLE
     // the bucket count and rehash; return the (possibly new) bucket count. This
     // is what keeps O(1) from decaying toward O(n): without it, chains lengthen
     // as you insert and the whisper becomes a walk. The actual re-filing happens

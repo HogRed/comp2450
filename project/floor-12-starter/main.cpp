@@ -14,7 +14,7 @@
 // This is the LAST floor of the dungeon — the finale. For eleven floors every
 // structure stored ITEMS. The Labyrinth stores none: it stores the CONNECTIONS
 // between rooms — which passage opens onto which — as an undirected, unweighted
-// adjacency-list graph (ZyBook Ch 13). And crossing it does not build an eighth
+// adjacency-list graph (ODS Ch. 12). And crossing it does not build an eighth
 // container; it REACHES BACK for two you already built: breadth-first search
 // rides your Floor 7 Queue, depth-first search rides your Floor 6 Stack, and a
 // hash set (the std::unordered_set you met on Floor 11) is the "visited" memory
