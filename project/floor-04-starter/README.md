@@ -14,7 +14,7 @@ Read [the public Floor 4 page](https://hogred.github.io/comp2450/floors/floor-04
 - `hero/ChainTests.cpp` — leak-check harness, **provided** (you do not edit).
 - `hero/ChainBench.cpp` — prepend benchmark, **provided** (you do not edit).
 
-Everything from Floors 0–3 + the Warden midterm is in place: `Bag<T>`, `BagException` + `at()`, `findByName<T>`, `mergeSort`/`quicksort`, every benchmark, and a working `runWardenBattle` reference implementation.
+Everything from Floors 0–3 + the Warden encounter is in place: `Bag<T>`, `BagException` + `at()`, `findByName<T>`, `mergeSort`/`quicksort`, every benchmark, and a working `runWardenBattle` reference implementation.
 
 ## Build & run
 
@@ -33,11 +33,9 @@ You should land at the `> ` prompt with everything from previous floors working 
 
 By Friday, all three should be producing real output.
 
-## Bringing your own Warden battle forward
+## The Warden encounter
 
-If you completed Trial III with your own `battle/Battle.cpp`, drop your file over the reference one in this starter. The reference is a compact baseline — your version is almost certainly better tuned. Just make sure you also push events to `hero.eventLog` in the spots you care about, so `log` after a battle gives you a replay.
-
-The reference battle's event-log calls (search for `hero.eventLog.push_front`) are a reasonable template.
+The Warden of the Foundations ships finished: `battle/Battle.cpp` is a complete reference implementation of `runWardenBattle`, and there is nothing to write in it. It already pushes events to `hero.eventLog` as the fight goes (search for `hero.eventLog.push_front`), so once your `push_front` works, `log` after a battle gives you a replay.
 
 ## What you write this week
 

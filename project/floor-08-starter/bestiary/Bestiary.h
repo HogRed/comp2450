@@ -1,4 +1,4 @@
-// COMP 2450 — Warden of the Foundations starter (post-Floor-3 reference state)
+// COMP 2450 — post-Floor-3 reference code (carried forward from Floors 0–3)
 // bestiary/Bestiary.h — post-Floor-3 reference. The keep's bestiary is
 // now stored in a Bag<Monster>, the container template Floor 3
 // introduced — same Bag<T> that holds the hero's inventory.

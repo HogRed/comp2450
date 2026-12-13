@@ -15,7 +15,7 @@ Read [the public Floor 5 page](https://hogred.github.io/comp2450/floors/floor-05
 - `hero/IteratorTests.cpp` — new `selftest iterator` harness. Provided. Exercises range-for, `std::find`, `std::distance`, const-ref walks, and `std::reverse` against your iterators, with one-line diagnostics that name the likely culprit (which operator is still stubbed) on each FAIL.
 - `main.cpp` — extends the `search` command to ALSO look in the event log via `std::find_if` and a substring-match lambda. Pre-wired here; starts working as soon as your `Chain<std::string>::iterator` does. New `selftest iterator` command added.
 
-Everything from Floors 0–4½ + the Warden midterm is in place: `Bag<T>`, `BagException` + `at()`, `findByName<T>` (still the Floor 3 hand-loop — Wednesday's job to rewrite to one `std::find_if` line), `mergeSort`/`quicksort`, every benchmark, `runWardenBattle`, doubly-linked `Chain<T>` with the full Rule of Three, `clone hero`, `selftest chain`.
+Everything from Floors 0–4½ + the Warden encounter is in place: `Bag<T>`, `BagException` + `at()`, `findByName<T>` (still the Floor 3 hand-loop — Wednesday's job to rewrite to one `std::find_if` line), `mergeSort`/`quicksort`, every benchmark, `runWardenBattle`, doubly-linked `Chain<T>` with the full Rule of Three, `clone hero`, `selftest chain`.
 
 ## Build & run
 

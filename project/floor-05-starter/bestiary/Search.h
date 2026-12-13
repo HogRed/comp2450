@@ -1,4 +1,4 @@
-// COMP 2450 — Warden of the Foundations starter (post-Floor-3 reference state)
+// COMP 2450 — post-Floor-3 reference code (carried forward from Floors 0–3)
 // bestiary/Search.h — post-Floor-3 reference.
 //
 // Floor 1's three Monster-specific searches are kept here as a

@@ -1,9 +1,9 @@
-// COMP 2450 — Warden of the Foundations (Midterm 1)
+// COMP 2450 — Warden of the Foundations (the Floors 0–3 boss)
 // battle/Battle.h — public API for the boss-battle command.
 //
-// Read the public midterm page on the site before you start typing.
-// It has the full rubric and the four Floor 0–3 ties you must wire
-// into your implementation in Battle.cpp.
+// The encounter ships finished: Battle.cpp is a complete reference
+// implementation that already wires in the four Floor 0–3 ties
+// (listed at the top of Battle.cpp). Play it with `battle warden`.
 //
 // You may add helpers, types, or constants here as you see fit. The
 // only contract main.cpp depends on is `runWardenBattle(Hero&)` and

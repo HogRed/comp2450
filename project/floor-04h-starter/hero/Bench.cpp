@@ -1,4 +1,4 @@
-// COMP 2450 — Warden of the Foundations starter (post-Floor-3 reference state)
+// COMP 2450 — post-Floor-3 reference code (carried forward from Floors 0–3)
 // hero/Bench.cpp — sort benchmark, retargeted at Bag<Item> to match
 // the post-Floor-3 signatures of mergeSort / quicksort.
 

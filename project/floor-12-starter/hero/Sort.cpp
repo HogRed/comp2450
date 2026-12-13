@@ -1,4 +1,4 @@
-// COMP 2450 — Warden of the Foundations starter (post-Floor-3 reference state)
+// COMP 2450 — post-Floor-3 reference code (carried forward from Floors 0–3)
 // hero/Sort.cpp — reference implementation from Floor 2, retargeted at
 // Bag<Item>. The bodies are nearly identical to the std::vector
 // versions — Bag<T> exposes operator[] and begin/end, which is all

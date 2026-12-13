@@ -1,4 +1,4 @@
-// COMP 2450 — Warden of the Foundations starter (post-Floor-3 reference state)
+// COMP 2450 — post-Floor-3 reference code (carried forward from Floors 0–3)
 // bestiary/Bestiary.cpp — post-Floor-3 reference. Loader returns a
 // Bag<Monster>; sortBestiary takes a Bag<Monster>&. The Bag's begin()
 // and end() forward to the underlying std::vector's iterators, so

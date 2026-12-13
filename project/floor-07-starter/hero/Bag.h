@@ -1,4 +1,4 @@
-// COMP 2450 — Warden of the Foundations starter (post-Floor-3 reference state)
+// COMP 2450 — post-Floor-3 reference code (carried forward from Floors 0–3)
 // hero/Bag.h — completed Floor 3 (Wednesday + Friday) reference.
 //
 // A class template. One class declaration; the compiler stamps out a

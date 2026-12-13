@@ -1,4 +1,4 @@
-// COMP 2450 — Warden of the Foundations starter (post-Floor-3 reference state)
+// COMP 2450 — post-Floor-3 reference code (carried forward from Floors 0–3)
 // bestiary/Bench.cpp — Floor 1's search benchmark, kept as a teaching
 // reference. Builds its own synthetic std::vector<Monster> internally
 // so it can call the Floor 1 reference searches that still take

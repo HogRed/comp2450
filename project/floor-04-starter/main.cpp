@@ -2,7 +2,7 @@
 // Floor 4 — The Chain Vault — starter
 //
 // This is the post-Warden reference codebase plus this week's Floor-4
-// stubs. Everything Floors 0–3 + the Warden midterm delivered is in
+// stubs. Everything Floors 0–3 + the Warden encounter delivered is in
 // place: Bag<T>, BagException + at(), findByName<T>, mergeSort,
 // quicksort, std::sort, the boss battle.
 //

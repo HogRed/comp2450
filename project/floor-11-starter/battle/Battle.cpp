@@ -1,12 +1,10 @@
 // COMP 2450 — Floor 4 starter (post-Warden reference state)
 // battle/Battle.cpp — REFERENCE implementation of runWardenBattle.
 //
-// This is the post-midterm baseline. If you wrote your own Warden boss
-// battle for Trial III, drop YOUR battle/Battle.cpp over this file and
-// keep working on Floor 4. The reference below is intentionally compact;
-// your own version is almost certainly more polished. The point of
-// shipping it here is that Floor 4 builds and runs even for students
-// whose midterm submission was incomplete.
+// The Warden encounter ships finished. This compact reference
+// implementation is the battle every floor from here on builds and
+// runs with; there is nothing to write in this file. Play it with
+// `battle warden`.
 //
 // Floor 4 thread:
 //   The battle loop now also writes one event into hero.eventLog every
@@ -15,7 +13,7 @@
 //   actually does something, `log 10` after a battle will replay the
 //   fight backward.
 //
-// Floor 0–3 ties (still required for the Warden's grade):
+// Floor 0–3 ties (how the battle reuses earlier floors):
 //   F0 — actions live in a Bag<MenuAction>.
 //   F1 — Use-item branch calls findByName<Item> on hero.inventory.
 //   F2 — items menu std::sort's the inventory by value-descending first.

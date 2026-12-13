@@ -1,4 +1,4 @@
-// COMP 2450 — Warden of the Foundations starter (post-Floor-3 reference state)
+// COMP 2450 — post-Floor-3 reference code (carried forward from Floors 0–3)
 // hero/Sort.h — post-Floor-3 reference. mergeSort and quicksort now
 // operate directly on Bag<Item>, the container template Floor 3
 // introduced. Bag<T>'s begin/end forward to the underlying std::vector's

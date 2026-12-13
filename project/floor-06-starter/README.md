@@ -16,7 +16,7 @@ Read [the public Floor 6 page](https://hogred.github.io/comp2450/floors/floor-06
   - `lint <text>` — calls `isBalanced(text)`, prints `balanced` or `not balanced`.
   - `selftest stack` — runs the StackTests harness.
 
-Everything from Floors 0–5 + the Warden midterm is in place: `Bag<T>`, `BagException` + `at()`, `findByName<T>` via `std::find_if`, `mergeSort`/`quicksort`, every benchmark, `runWardenBattle`, doubly-linked `Chain<T>` with the full Rule of Three, working `iterator` and `const_iterator`, `clone hero`, `selftest chain` / `selftest iterator`.
+Everything from Floors 0–5 + the Warden encounter is in place: `Bag<T>`, `BagException` + `at()`, `findByName<T>` via `std::find_if`, `mergeSort`/`quicksort`, every benchmark, `runWardenBattle`, doubly-linked `Chain<T>` with the full Rule of Three, working `iterator` and `const_iterator`, `clone hero`, `selftest chain` / `selftest iterator`.
 
 ## Build & run
 

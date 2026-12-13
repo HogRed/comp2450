@@ -1,4 +1,4 @@
-// COMP 2450 — Warden of the Foundations starter (post-Floor-3 reference state)
+// COMP 2450 — post-Floor-3 reference code (carried forward from Floors 0–3)
 // hero/BagException.h — completed Floor 3 (Friday) reference.
 //
 // A user-defined exception. Inherits from std::exception so the standard

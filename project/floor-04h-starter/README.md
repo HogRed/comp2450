@@ -12,7 +12,7 @@ Read [the public Floor 4½ page](https://hogred.github.io/comp2450/floors/floor-
   - `clone hero` — copy-constructs a `Hero` in a local scope, prints both event logs, then lets the copy die
 - The opening banner is now **THE CHAIN VAULT, DEEPER** and Mavren's greeting reflects the Floor 4½ briefing.
 
-Everything from Floors 0–4 + the Warden midterm is in place: `Bag<T>`, `BagException` + `at()`, `findByName<T>`, `mergeSort`/`quicksort`, every benchmark, `runWardenBattle`, and the working singly-linked `Chain<T>` you finished last week.
+Everything from Floors 0–4 + the Warden encounter is in place: `Bag<T>`, `BagException` + `at()`, `findByName<T>`, `mergeSort`/`quicksort`, every benchmark, `runWardenBattle`, and the working singly-linked `Chain<T>` you finished last week.
 
 ## Build & run
 
