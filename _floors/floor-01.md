@@ -4,7 +4,7 @@ floor_number: Floor 1
 order: 20
 flavor_quote: "Every thing that lives in this Keep has a name. The Well will show you any of them — if you can find the name first."
 week: 2
-zybook: "Chapter 2 — full chapter"
+reading: "ODS §1.3.1, §1.3.3, §1.4, §1.5 + Floor 1 Field Notes"
 ---
 
 ## The briefing
@@ -57,17 +57,19 @@ By the end of Floor 1 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 2 — the whole chapter)
+### Reading (ODS §1.3.1, §1.3.3, §1.4, §1.5 — the language of cost)
 
-**Read all of Chapter 2.** The reading assignment is the entire chapter, even the parts class doesn't cover directly. The day-by-day pointers below are the sections *class time* leans on — not the boundary of what you're responsible for.
+**Read all of it.** The book gives you the words for *how fast* — logarithms, Big-O, worst case — and the Field Notes give you the searches themselves, which ODS never sits down and writes.
 
-Before **Monday**: §2.1 Searching and algorithms (covers linear search)
-Before **Wednesday**: §2.2 Binary search; skim §2.3 Growth of functions and complexity (focus on Big-O, not Big-Ω/Big-Θ)
-Before **Friday**: §2.4 Constant time operations; §2.5 O notation; §2.6 Algorithm analysis; §2.7 Recursive definitions; §2.8 Recursive algorithms (the recursive binary search example is the punchline); §2.9 Time complexity of recursive algorithms (skim — recurrence relations are not on this week's exam)
+Before **Monday**: §1.4 The Model of Computation (what counts as one step) and §1.5 Correctness, Time Complexity, and Space Complexity (what "worst case" means); Field Notes, section 1, on linear search
+Before **Wednesday**: §1.3.1 Exponentials and Logarithms (a logarithm counts halvings — that is binary search) and §1.3.3 Asymptotic Notation (Big-O is the part we use; the formal definitions are for fluency, not memorizing); Field Notes, sections 2 and 3, on binary search and why it needs sorted input
+Before **Friday**: Field Notes, sections 4 and 5 — the recursive form with its private helper, and reading the benchmark table against §1.3.3
 
-Yes, that's a lot. The §2.4–2.6 material on Big-O is short and largely redundant; read for fluency, not depth. Recursion (§2.7–2.9) is a *first pass* — you'll see it again on Floor 4½ and use it heavily on Floors 8–9.
+The Field Notes are half this week's reading, not an extra. Recursion gets its *first pass* here; you'll see it again on Floor 4½ and lean on it heavily on Floors 8–9.
 
-Work the Question Sets and Animations inside the ZyBook — they count toward your participation grade.
+Read alongside the **[Floor 1 Field Notes]({{ site.baseurl }}/companion/floor-01/)**.
+
+The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
 
@@ -140,7 +142,7 @@ Your commit history this week should show at least three commits — Mon (linear
 <p class="callout-title">Bestiary · Floor 1</p>
 
 **The Unsorted Lich** — *HP: invisible. Damage: silent.*
-Strikes when you call `binarySearch` (or `binarySearchRecursive`) on a list that is not sorted. Returns `nullptr` for things that *are* in the bestiary. Returns a wrong-but-plausible monster for things that aren't. Never crashes. Never errors. Just lies.
+Strikes when you call `binarySearch` (or `binarySearchRecursive`) on a list that is not sorted. Misses monsters that are there: returns `nullptr` for things that *are* in the bestiary, as if they had never been written down. Never crashes. Never errors. Just lies.
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/unsorted-lich.svg' | relative_url }}" alt="Binary search on an unsorted eight-monster array, looking for Goblin. It probes Lich at index 3, then Troll at index 1, then Ogre at index 0, then returns null. Meanwhile Goblin sits at index 4 — one cell to the right of the very first probe — but the algorithm's left-half decisions never look there."/>

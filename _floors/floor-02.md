@@ -4,7 +4,7 @@ floor_number: Floor 2
 order: 30
 flavor_quote: "Order is not given to the world. Order is hammered into it."
 week: 3
-zybook: "Chapter 3 — full chapter"
+reading: "ODS §11.1 (intro), §11.1.1, §11.1.2"
 ---
 
 <div class="character-card" markdown="1">
@@ -57,17 +57,19 @@ By the end of Floor 2 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 3 — the whole chapter)
+### Reading (ODS §11.1, §11.1.1, §11.1.2 — Merge-Sort and Quicksort)
 
-**Read all of Chapter 3.** The reading assignment is the entire chapter, even the parts class doesn't cover directly. The day-by-day pointers below are the sections *class time* leans on — not the boundary of what you're responsible for.
+**Read all of it.** The book's two divide-and-conquer sorts, with the analysis of why both land on `O(n log n)` — the two algorithms you write by hand this week.
 
-Before **Monday**: §3.1 Sorting: introduction; §3.5 Merge sort
-Before **Wednesday**: §3.4 Quicksort
-Before **Friday**: §3.8 Overview of fast sorting algorithms; §3.9 *C++: Sorting with different operators* — `std::sort` driven by a comparison function, worked on the book's own `InventoryItem` sorted by name, which is exactly Friday's `sort inventory by <criterion>`; skim §3.2 Selection sort and §3.3 Insertion sort (we will not implement them, but you should be able to recognize them and say *why* they're slow)
+Before **Monday**: the §11.1 introduction (sorting by `compare(a,b)` alone) and §11.1.1 Merge-Sort; Field Notes, section 1 — the book's printed `merge()` breaks ties the wrong way for you, so read it before you copy its shape
+Before **Wednesday**: §11.1.2 Quicksort; Field Notes, section 2 — ODS always picks a *random* pivot, so it never shows the first-element-pivot collapse you'll watch in class
+Before **Friday**: reread the `compare(a,b)` paragraph at the top of §11.1, then Field Notes, sections 3 and 4 — ODS never touches `std::sort` or lambdas, and these sections bridge its three-way compare to the comparators you'll pass around on Friday
 
-The book also covers Shell sort (§3.6) and Radix sort (§3.7). Both are interesting; neither is on this week's exam. Read for curiosity, not for grade.
+Stop when you reach Heap-sort; it builds on the book's heaps chapter, which we don't read.
 
-Work the Question Sets and Animations inside the ZyBook — they count toward your participation grade. The Animation in §3.5 is the best 90 seconds you will spend this week.
+Read alongside the **[Floor 2 Field Notes]({{ site.baseurl }}/companion/floor-02/)**.
+
+The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
 

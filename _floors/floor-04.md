@@ -4,7 +4,7 @@ floor_number: Floor 4
 order: 60
 flavor_quote: "The mold made a shape that fit a known size. The chain holds whatever you bring it."
 week: 5
-zybook: "Chapter 6 — full chapter; class focus §6.1–6.5"
+reading: "ODS §3.1 (incl. §3.1.1, §3.1.2)"
 ---
 
 ## The briefing
@@ -55,15 +55,17 @@ By the end of Floor 4 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 6 — the whole chapter)
+### Reading (ODS §3.1 — SLList)
 
-**Read all of Chapter 6.** The reading assignment is the entire chapter — including the doubly-linked-list and iterator sections we won't reach in class until Floors 4½ and 5. Reading them now means you meet them twice: once cold here, once in depth later. The day-by-day pointers below are what *this week's* class leans on.
+**Read all of it.** The book's singly-linked list is your `Chain<T>` under another name: nodes, a `next` pointer, a `head`, and the O(1) operations at the front.
 
-Before **Monday**: §6.1 *List abstract data type* (the operations any list supports) and §6.2 *Singly-linked lists* (nodes, head and tail, the `next` pointer, append and prepend).
-Before **Wednesday**: §6.3 *Singly-linked lists: Insert* and §6.4 *Singly-linked lists: Remove* — the splice-in / splice-out pointer surgery behind `push_front`, `pop_front`, and friends.
-Before **Friday**: §6.5 *Linked list search* (walking the chain to find a key). The Rule of Three — the destructor and deep copy your `Chain<T>` needs — is class material this floor; the textbook doesn't give it a section. The doubly-linked sections (§6.6–6.8) are Floor 4½'s preview.
+Before **Monday**: the §3.1 introduction — the `Node`, `head`, `tail` and `n`, and `push(x)`/`pop()` at the head. ODS's `push` is your `push_front`, its `x` is your `data`, and its `tail` is one handle more than your chain keeps this week.
+Before **Wednesday**: §3.1.1 Queue Operations — `add(x)` at the tail and `remove()` at the head. Watch where the book writes `delete u`: every node that leaves the list has to be freed by someone, which is the destructor's whole job.
+Before **Friday**: §3.1.2 Summary — which operations are O(1), and why removing from the *tail* of a singly-linked list is not. That is Friday's Big-O comparison, and Floor 4½'s reason to exist.
 
-The animation in §6.2 — the one that draws each `next` arrow as a node is added — is the picture you want in your head when you write `push_front`. Watch it twice.
+ODS never writes a destructor or a copy constructor, so the Rule of Three is class material this floor, not reading.
+
+The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
 

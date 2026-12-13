@@ -4,7 +4,7 @@ floor_number: Floor 4½
 order: 70
 flavor_quote: "A chain that runs one way is a leash. A chain that runs two ways is a record."
 week: 6
-zybook: "Chapter 6 (continued) — class focus §6.6–6.9 (doubly-linked lists)"
+reading: "ODS §3.2 (incl. §3.2.1, §3.2.2)"
 ---
 
 ## The briefing
@@ -57,15 +57,17 @@ By the end of Floor 4½ you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 6, continued)
+### Reading (ODS §3.2 — DLList)
 
-**The whole of Chapter 6 was assigned back on Floor 4.** If any of it is still unread — especially the doubly-linked and iterator sections we hadn't reached in class yet — catch up now. The pointers below are what *this week's* class leans on.
+**Read all of it.** The book's doubly-linked list: every node points both ways, so either end is one step away — the upgrade your `Chain<T>` gets this week.
 
-Before **Monday**: §6.6 *Doubly-linked lists* — each node now carries a `prev` as well as a `next`, and the list keeps both a head and a tail.
-Before **Wednesday**: §6.7 *Doubly-linked lists: Insert* and §6.8 *Doubly-linked lists: Remove* — the four-pointer surgery (two writes on each side) that two-way links demand.
-Before **Friday**: §6.9 *Linked list traversal* (forward *and* reverse — the reverse walk is exactly what `prev` buys you) and §6.12 *Linked lists: Recursion*. The full Rule of Three (destructor, copy, move) your `Chain<T>` needs is class material; the textbook doesn't section it.
+Before **Monday**: the §3.2 introduction — the `prev`/`next` node, and `getNode(i)` walking in from whichever end is closer (the reverse walk is exactly what `prev` buys you).
+Before **Wednesday**: §3.2.1 Adding and Removing — `addBefore` and `remove`, the pointer surgery (two writes on each side) that two-way links demand. Your `push_back`, and the deep copy you build on it, are this same surgery.
+Before **Friday**: §3.2.2 Summary — what is O(1) once you hold the node, and what still costs a walk.
 
-The §6.6 animation is the picture you want in your head when you write `push_back`. Watch what changes about `tail_` and what changes about the previous tail's `next`. There are two writes, not one.
+One design difference to name before you start. ODS hangs its list on a **dummy node** that links the last node back to the first, so its code never checks for `nullptr` at either end. Your `Chain<T>` has no dummy: it keeps a real `head_` and `tail_`, and each end's outer pointer is `nullptr`. Same idea, more special cases — which is why the book reaches for the dummy. ODS also never writes a copy constructor or copy assignment, so the Rule of Three is class material, not reading.
+
+The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
 

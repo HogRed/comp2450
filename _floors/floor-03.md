@@ -4,7 +4,7 @@ floor_number: Floor 3
 order: 40
 flavor_quote: "One mold. Every chest. Every monster. Every name."
 week: 4
-zybook: "Chapters 4 & 5 — both in full"
+reading: "Floor 3 Field Notes (ODS has no templates or exceptions reading)"
 ---
 
 ## The briefing
@@ -55,17 +55,17 @@ By the end of Floor 3 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 4 & 5 — both chapters in full)
+### Reading (Floor 3 Field Notes)
 
-**Read all of Chapters 4 and 5.** Both chapters in full are the assignment, even the parts class doesn't cover directly. The day-by-day pointers below are the sections *class time* leans on — not the boundary of what you're responsible for.
+**Read all of it.** ODS writes every structure as a template but never teaches templates, and it has no exceptions at all — so this week the Field Notes *are* the reading.
 
-Before **Monday**: §4.1 Function templates; §4.2 Class templates
-Before **Wednesday**: §4.3 C++ example — map values using a function template (the worked example ties Monday and Wednesday together)
-Before **Friday**: §5.1 Handling exceptions (`try` / `catch`); §5.2 Throwing exceptions; §5.4 User-defined exceptions; skim §5.5 (a second worked example)
+Before **Monday**: Field Notes, sections 1 and 2 — function templates, and how to read the wall of text a template compiler error throws at you
+Before **Wednesday**: Field Notes, section 3 — class templates and how the compiler stamps one copy per type, which is exactly what will happen to `Bag<T>` in class
+Before **Friday**: Field Notes, sections 4 and 5 — `throw`, `catch` and `what()`, then `operator[]` versus `at()` and where the catch belongs
 
-We don't touch files in class this week, so §5.3 (exceptions with files) won't come up in lecture — but it's part of Chapter 5, so read it on your own.
+All five sections are in the **[Floor 3 Field Notes]({{ site.baseurl }}/companion/floor-03/)**.
 
-Work the Question Sets and Animations inside each section. The §4.2 animation of a class template being stamped for two different types is exactly what will happen to `Bag<T>` on Wednesday — watch it twice.
+The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
 

@@ -4,7 +4,7 @@ floor_number: Floor 0
 order: 10
 flavor_quote: "The gate is open. Before you descend, you must learn the names of the things that hunt in the dark."
 week: 1
-zybook: "Chapter 1 — full chapter"
+reading: "ODS §1.1, §1.2, §1.6, §1.7"
 ---
 
 <div class="character-card" markdown="1">
@@ -54,25 +54,22 @@ this semester assumes it.
 If the Compile Demon defeats you, come to Monday's class anyway. There is time set aside
 for exactly that fight — but arrive having *tried*.
 
-### Reading (ZyBook Ch. 1 — the whole chapter)
+### Reading (ODS §1.1, §1.2, §1.6, §1.7 — Introduction)
 
-**Read all of Chapter 1.** The reading assignment is the entire chapter, even the parts class doesn't cover directly. The day-by-day pointers below are the sections *class time* leans on — not the boundary of what you're responsible for.
+**Read all of it.** This is the book's own map of the dungeon: why efficiency matters, the interfaces every structure this semester implements, and how to read the book's C++.
 
-Before **Monday**: §1.1 Data structures, §1.2 Introduction to algorithms
-Before **Wednesday**: §1.3 Relation between data structures and algorithms, §1.4 Abstract data types, §1.5 Applications of ADTs
-Before **Friday**: §1.6 Algorithm efficiency
+Before **Monday**: §1.1 The Need for Efficiency — why a data structure that is "correct" can still be too slow to use
+Before **Wednesday**: §1.2 Interfaces, all four subsections (`Queue`/`Stack`/`Deque`, `List`, `USet`, `SSet`) — the same ADT tour we take in class; §1.6 Code Samples, on how the book's C++ is trimmed down
+Before **Friday**: §1.7 List of Data Structures — skim the summary tables for the *shape* of the costs; they will make more sense on every floor you clear
 
-Work the Question Sets and Animations inside the ZyBook — they count toward your participation grade.
+Read alongside the **[Floor 0 Field Notes]({{ site.baseurl }}/companion/floor-00/)**. They go deeper than
+class will on the vocabulary: the three terms, the eight ADTs (including the bag, which ODS
+never names), abstraction versus encapsulation, growth rates in plain English, and a
+Python-to-C++ translation table. They explain why the reading matters to the game you're
+building, which is not the textbook's job. Monday's class is deliberately brief on this
+material because it's written down there.
 
-### Field Notes — the companion to the reading
-
-**[The Antechamber · Field Notes]({{ site.baseurl }}/companion/floor-00/)** goes deeper than
-class will on the vocabulary: the three terms, the eight ADTs, abstraction versus
-encapsulation, growth rates in plain English, and a Python-to-C++ translation table. Read
-it *alongside* Chapter 1 — it explains why the chapter's contents matter to the game you're
-building, which is not the textbook's job.
-
-Monday's class is deliberately brief on this material because it's written down there.
+The quiz at the start of next Monday's class covers this reading.
 
 ## In-class (MWF)
 
