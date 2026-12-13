@@ -152,7 +152,7 @@ Strikes when you call `binarySearch` (or `binarySearchRecursive`) on a list that
 Counter by:
 
 - Sorting the bestiary *before* the first binary call (`std::sort` works fine here).
-- Writing an `assert(isSorted(bestiary))` at the top of `binarySearch` while you are learning. Remove it later if you must, but never if you are unsure.
+- An `assert` that the bestiary is sorted — once, right after `sortBestiary` in `main.cpp`, never inside the search (checking there would make every binary search O(n)).
 - Knowing in your bones: **`linearSearch` always works. `binarySearch` works only if you uphold its precondition.**
 </div>
 

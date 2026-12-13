@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 358" role="img" aria-labelledby="hp-title hp-desc">
   <title id="hp-title">From a name to its slot — hash, mod, then straight to the bucket's chain</title>
-  <desc id="hp-desc">The three steps from a name to its slot, drawn left to right. The string 'Lich' enters a hash function box labelled multiplicative string hash, h = h times 31 plus each character, which emits a large hash code 2368194. An arrow labelled mod 32 (the modulo hash) reduces that code to a bucket index, 2. A final arrow points into bucket 2 of a vertical array of 32 buckets, where bucket 2 holds a Chain of Monster — Lich's full record sitting in a one-node linked list. The labels note each step's ODS section.</desc>
+  <desc id="hp-desc">The three steps from a name to its slot, drawn left to right. The string 'Lich' enters a hash function box labelled multiplicative string hash, h = h times 31 plus each character, which emits a large hash code 2368194. An arrow labelled mod 32 (the bucket step) reduces that code to a bucket index, 2. A final arrow points into bucket 2 of a vertical array of 32 buckets, where bucket 2 holds a Chain of Monster — Lich's full record sitting in a one-node linked list. The labels note each step's ODS section.</desc>
   <style>
     .panel       { fill: #f6efd5; stroke: #8b5a00; stroke-width: 0.8; opacity: 0.4; }
     .box         { fill: #f2e4bc; stroke: #8b5a00; stroke-width: 1.4; }
@@ -73,7 +73,7 @@
   <!-- arrow hash code -> bucket index, labelled mod 32 -->
   <path class="arrow" d="M478,129 H540"/>
   <text class="tag" x="509" y="118">mod 32</text>
-  <text class="sec" x="509" y="170">the modulo hash · §5.1</text>
+  <text class="sec" x="509" y="170">bucket step · §5.1</text>
 
   <!-- ===== STEP 4: bucket index ===== -->
   <text class="step-title t-src" x="582" y="92">bucket index</text>

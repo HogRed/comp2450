@@ -114,7 +114,7 @@ Pick the best ADT for each. Answers at the bottom of this page — genuinely try
 
 ODS has no section on these two ideas. The closest it comes is §1.2's point that an
 implementation is an internal representation plus the algorithms that work on it,
-and §1.6's warning that its code samples leave out `public` and `private` entirely. These
+and §1.6's note that its code samples leave out `public` and `private` entirely. These
 two ideas are the discipline the book assumes and doesn't show. They get used
 interchangeably in casual conversation. They're not the same thing, and the difference is
 worth holding onto.

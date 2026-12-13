@@ -63,7 +63,7 @@ By the end of Floor 2 you will be able to:
 
 Before **Monday**: the §11.1 introduction (sorting by `compare(a,b)` alone) and §11.1.1 Merge-Sort; Field Notes, section 1 — the book's printed `merge()` breaks ties the wrong way for you, so read it before you copy its shape
 Before **Wednesday**: §11.1.2 Quicksort; Field Notes, section 2 — ODS always picks a *random* pivot, so it never shows the first-element-pivot collapse you'll watch in class
-Before **Friday**: reread the `compare(a,b)` paragraph at the top of §11.1, then Field Notes, sections 3 and 4 — ODS never touches `std::sort` or lambdas, and these sections bridge its three-way compare to the comparators you'll pass around on Friday
+Before **Friday**: reread the `compare(a,b)` paragraph at the top of §11.1, then Field Notes, sections 3 and 4 — comparators and `std::sort`, then stable vs in-place side by side. ODS never touches `std::sort` or lambdas, and section 3 bridges its three-way compare to the comparators you'll pass around on Friday
 
 Stop when you reach Heap-sort; it builds on the book's heaps chapter, which we don't read.
 

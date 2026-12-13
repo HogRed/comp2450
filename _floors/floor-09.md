@@ -67,7 +67,7 @@ Before **Monday**: the §6.2 introduction (the binary search tree property), §6
 Before **Wednesday**: one paragraph of §6.3 Discussion and Exercises — the one that defines pre-order, post-order and **in-order** traversal. Put it beside the §6.2 introduction and ask yourself **why** an in-order walk visits a BST from smallest to largest — it is the whole reason BSTs are everywhere. (Last week's §6.1.1 is the recursive shape your `destroy` and `clone` will share.)
 Before **Friday**: §6.2.3 Removal — the hard reading of the floor. Figure 6.8 is the leaf and one-child case; Figure 6.9 is the two-child case, where the replacement is *the smallest value greater than `u.x`*. That value has a name, the **successor**, and we will write it together. Then §6.2.4 Summary: the book's own theorem for this tree is O(n) per operation, and the book itself calls that theorem "unimpressive".
 
-> **A note on "balanced."** §6.2 shows you BSTs at their best — bushy, shallow, fast. It is honest about the catch, and so are we: a BST is only fast if it is *balanced*, and nothing in this floor's code forces it to be. Insert your data already sorted and the tree degenerates into a glorified linked list. Floor 9½ adds the rule that keeps it balanced. This floor earns that floor.
+> **A note on "balanced."** §6.2's examples show BSTs at their best — bushy, shallow, fast — and §6.2.4 is honest about the catch, and so are we: a BST is only fast if it is *balanced*, and nothing in this floor's code forces it to be. Insert your data already sorted and the tree degenerates into a glorified linked list. Floor 9½ adds the rule that keeps it balanced. This floor earns that floor.
 
 The quiz at the start of next Monday's class covers this reading.
 

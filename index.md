@@ -59,7 +59,7 @@ Welcome, adventurer, to **COMP 2450 — Data Structures & Algorithms**. This sem
 1. **[Arm yourself]({{ site.baseurl }}/setup/visual-studio/)** — install Visual Studio with the C++ compiler and CMake. One afternoon, and the one checkbox everybody misses.
 2. **[Start your Chronicle]({{ site.baseurl }}/setup/git/)** — fork this course's repository to your own GitHub account and install GitHub Desktop.
 3. Read [the syllabus]({{ site.baseurl }}/syllabus/).
-4. Read **ODS Chapter 1** ([free online](https://opendatastructures.org/ods-cpp/)), alongside the **[Floor 0 Field Notes]({{ site.baseurl }}/companion/floor-00/)**.
+4. Read **ODS §1.1, §1.2, §1.6 and §1.7** ([free online](https://opendatastructures.org/ods-cpp/)), alongside the **[Floor 0 Field Notes]({{ site.baseurl }}/companion/floor-00/)**.
 5. Arrive to the first class ready to discuss: *what is a data structure, and why should you care?*
 
 *(Curious what CMake even is? [Why the Forge Needs a Blueprint]({{ site.baseurl }}/setup/cmake/).)*
