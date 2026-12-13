@@ -5,11 +5,11 @@ permalink: /companion/floor-00/
 
 # Field Notes · The Antechamber
 
-*Read alongside ZyBook Chapter 1. Not instead of it.*
+*Read alongside ODS Chapter 1. Not instead of it.*
 
-The ZyBook will give you the definitions, the animations, and the question sets, and you
-are responsible for **the whole chapter**. What it won't give you is the reason any of it
-matters to the game you're about to spend fifteen weeks building, or the translation from
+The book will give you the precise definitions, the formal interfaces, and the summary
+tables, and you are responsible for **all of the assigned reading**. What it won't give
+you is the reason any of it matters to the game you're about to spend fifteen weeks building, or the translation from
 the language you already speak. That's what these notes are for.
 
 Class on Monday will be brief on this material precisely because it's written down here.
@@ -19,8 +19,9 @@ Come having read both.
 
 ## The three words the whole semester rides on
 
-ZyBook §1.1 and §1.2 define these. Here they are again, side by side, because it's the
-*contrast* that matters and a textbook has to introduce them one at a time.
+ODS §1.2 draws the key line here, between an *interface* (its other name for an ADT) and
+an *implementation*. Here are all three terms side by side, because it's the *contrast*
+that matters and a textbook has to introduce them one at a time.
 
 | Term | What it is |
 |---|---|
@@ -74,8 +75,10 @@ rewriting the program around it.
 
 ## The eight
 
-ZyBook §1.4 and §1.5 introduce these formally. This table is your reference card — one
-line each, plus something you've actually touched.
+ODS §1.2.1–§1.2.4 define most of these formally, under the book's own names: a set is a
+`USet`, a sorted set is an `SSet`, and a dictionary is a `USet` of key–value `Pair`s. The
+bag it never names. This table is your reference card — one line each, plus something
+you've actually touched.
 
 | ADT | The promise | You already know it as |
 |---|---|---|
@@ -108,8 +111,10 @@ Pick the best ADT for each. Answers at the bottom of this page — genuinely try
 
 ## Abstraction and encapsulation
 
-ZyBook §1.3 covers the relationship between data structures and algorithms; these two ideas
-are the discipline that keeps that relationship manageable. They get used
+ODS has no section on these two ideas. The closest it comes is §1.2's point that an
+implementation is an internal representation plus the algorithms that work on it,
+and §1.6's warning that its code samples leave out `public` and `private` entirely. These
+two ideas are the discipline the book assumes and doesn't show. They get used
 interchangeably in casual conversation. They're not the same thing, and the difference is
 worth holding onto.
 
@@ -149,8 +154,9 @@ is exactly why the two words get muddled.
 
 ## How fast does it grow?
 
-ZyBook §1.6 is your reading here. Floor 1 gives this formal notation and rigour. For now
-we want the intuition only, in English:
+ODS §1.1 is your reading here: it makes the case for efficiency with real numbers. The
+formal notation is §1.3.3, which is Floor 1's reading. For now we want the intuition
+only, in English:
 
 | Pattern | Double the input, and the work… | Looks like |
 |---|---|---|
@@ -241,3 +247,5 @@ Demon has you, come anyway. Monday has time set aside for exactly that fight.
 ---
 
 *Vocabulary in hand? The [Antechamber]({{ site.baseurl }}/floors/floor-00/) is open.*
+
+*These Field Notes are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*

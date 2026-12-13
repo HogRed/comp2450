@@ -51,19 +51,18 @@ Welcome, adventurer, to **COMP 2450 — Data Structures & Algorithms**. This sem
 
 ## The Rules of the Dungeon
 
-- **Pre-class.** Watch the floor's video and read the assigned ZyBook sections *before* arriving.
+- **Pre-class.** Watch the floor's video and read the assigned ODS sections and the floor's Field Notes, where it has them, *before* arriving.
 - **In class.** MWF 50-minute sessions. We will not re-read the textbook to you. We will wield it.
 - **Lab.** Hands-on exercises. Paired work encouraged.
 - **The Project.** A text-based dungeon crawler you grow every single floor. One unlock per week. By Floor 12 it is a real game.
-- **Exams.** Three warden fights (end of weeks 4, 9, 14) and a cumulative **Final Descent**. Each warden is a code-along: build the encounter with the recorded Warden videos and submit your code. Prepare for the final with the [Final Descent study guide]({{ site.baseurl }}/study-guide/).
-- **The ZyBook Pact.** Finish every zyLab in the chapters we cover (1–8 and 10–13) on your own by Friday, December 4 at 11:59 PM, and your Final Descent is recorded as 100% — you never have to sit it. The terms are in [the syllabus]({{ site.baseurl }}/syllabus/).
+- **Exams.** A short paper quiz opens every Monday's class, on the previous week's reading — fourteen in all — and a cumulative **Final Descent**. Prepare for the final with the [Final Descent study guide]({{ site.baseurl }}/study-guide/).
 
 ## Before Floor 0
 
 1. **[Arm yourself]({{ site.baseurl }}/setup/visual-studio/)** — install Visual Studio with the C++ compiler and CMake. One afternoon, and the one checkbox everybody misses.
 2. **[Start your Chronicle]({{ site.baseurl }}/setup/git/)** — fork this course's repository to your own GitHub account and install GitHub Desktop.
 3. Read [the syllabus]({{ site.baseurl }}/syllabus/).
-4. Read **ZyBook Chapter 1**, alongside the **[Floor 0 Field Notes]({{ site.baseurl }}/companion/floor-00/)**.
+4. Read **ODS Chapter 1** ([free online](https://opendatastructures.org/ods-cpp/)), alongside the **[Floor 0 Field Notes]({{ site.baseurl }}/companion/floor-00/)**.
 5. Arrive to the first class ready to discuss: *what is a data structure, and why should you care?*
 
 *(Curious what CMake even is? [Why the Forge Needs a Blueprint]({{ site.baseurl }}/setup/cmake/).)*
