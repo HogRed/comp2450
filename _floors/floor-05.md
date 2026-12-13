@@ -117,7 +117,7 @@ You will write:
 
 1. **Monday:** `Chain<T>::iterator` — `operator++` (pre- and post-) and `operator==`. Then `begin()` and `end()` on `Chain`. (`operator*`/`->` and `!=` are provided.)
 2. **Wednesday:** `Chain<T>::const_iterator`. Then `cbegin()` / `cend()`. Then rewrite `findByName<T>` to call `std::find_if` internally (one line). Then call it from `search` against all three containers.
-3. **Friday:** Iterator categories. Try `std::sort` on a `Chain` iterator — it won't compile; paste the error into lab notes. Then note that `std::reverse(chain.begin(), chain.end())` *does* compile (your iterator claims bidirectional and `operator--` exists as a stub) but is broken until you finish it — `selftest iterator` phase 5 catches that. Implement `operator--` on `iterator` and `const_iterator` and watch `std::reverse`, `rbegin`/`rend`, and `log --oldest` come alive. Finally, run `selftest iterator` and confirm all phases pass.
+3. **Friday:** Iterator categories. Try `std::sort` on a `Chain` iterator — it won't compile; read the error and answer lab item 4. Then note that `std::reverse(chain.begin(), chain.end())` *does* compile (your iterator claims bidirectional and `operator--` exists as a stub) but is broken until you finish it — `selftest iterator` phase 5 catches that. Implement `operator--` on `iterator` and `const_iterator` and watch `std::reverse`, `rbegin`/`rend`, and `log --oldest` come alive. Finally, run `selftest iterator` and confirm all phases pass.
 
 Demo target (Friday):
 
