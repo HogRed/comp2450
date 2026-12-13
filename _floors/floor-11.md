@@ -237,7 +237,7 @@ Counter by:
 <div class="callout check" markdown="1">
 <p class="callout-title">The Keeper's Check</p>
 
-You have closed the associative-structures run (Floors 10–11) and finished the last data structure you build by hand. This floor ends the way every floor ends: with a short stack of paper questions in class — closed notes, closed laptop, answers in your own hand — drawn from everything this floor taught. If you did the reading, wrote the code, and can say *why* this week's work earns its place in the game, it takes ten minutes.
+You have closed the associative-structures run (Floors 10–11) and finished the last data structure you build by hand. The Keeper's Check is the graded quiz that opens next Monday's class: about ten minutes, closed notes, closed laptop, answers in your own hand. It covers this floor's reading and the work you did here. If you did the reading, wrote the code, and can say *why* this week's work earns its place in the game, you're ready.
 
 In the dungeon, the **Warden of the Trees** waits at the third gate — keeper of every tree, shelf, and niche you have built since Floor 8 — and Floor 12 lies beyond it.
 </div>
