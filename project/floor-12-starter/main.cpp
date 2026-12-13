@@ -35,7 +35,7 @@
 //   * `map` / `doors` / `reach` / `cross` / `descend`
 //                             — the REPL demos (fresh verbs; nothing earlier uses them).
 //   * `benchmark crossing [N]` — adjacency LIST vs adjacency MATRIX crossing.
-//                             The §13.4 contrast: sparse list flat-ish, matrix O(V²).
+//                             The ODS §12.1 contrast: sparse list flat-ish, matrix O(V²).
 //
 // What you do this week (see the Floor 12 page):
 //   Mon — addRoom, connect, neighbors; `selftest crossing` phases 1–3 pass;
@@ -718,7 +718,7 @@ int main() {
                 }
             }
             else if (cmd == "load") {
-                // The §12.4 numbers made visible: items, buckets, and their
+                // The ODS §5.1 numbers made visible: items, buckets, and their
                 // ratio. This is where you watch rehash double the bucket count
                 // (force growth by inserting past the threshold).
                 std::cout << "  count " << whispers.size()
@@ -734,7 +734,7 @@ int main() {
             // `descend` are the Graph's verbs; nothing earlier uses them.
             else if (cmd == "map") {
                 // Walk the adjacency list and print each room and the doors out
-                // of it. THIS is the §13.3 adjacency-list representation made
+                // of it. THIS is the ODS §12.2 adjacency-list representation made
                 // visible: a room, then the rooms one passage away.
                 const auto& adj = labyrinth.adjacency();
                 if (labyrinth.empty()) {

@@ -82,7 +82,7 @@ public:
     bool        empty()       const { return count_ == 0; }
     std::size_t bucketCount() const { return buckets_.size(); }
 
-    // The §12.4 load factor: items divided by buckets.
+    // The ODS §5.1 load factor: items divided by buckets.
     double loadFactor() const {
         return static_cast<double>(count_) / static_cast<double>(buckets_.size());
     }
@@ -110,7 +110,7 @@ public:
 
     // ===== the six method bodies (your Floor 11 work, complete) ======
 
-    // Compute a hash CODE for a name — a MULTIPLICATIVE STRING HASH (§12.5).
+    // Compute a hash CODE for a name — a MULTIPLICATIVE STRING HASH (ODS §5.3.3).
     // h = h * 31 + c over the characters mixes EVERY character, so similar names
     // land far apart. The static_cast to unsigned char matters: a plain char can
     // be negative. Overflow is fine — size_t wraps mod 2^64, part of the mixing.
@@ -123,8 +123,8 @@ public:
     }
 
     // Reduce the hash code to a valid bucket index — the MODULO HASH step
-    // (§12.5). Always `% bucketCount`; the constructor guarantees bucketCount()
-    // >= 1, so this can never divide by zero.
+    // (ODS §5.1.1 multiplies instead). Always `% bucketCount`; the constructor
+    // guarantees bucketCount() >= 1, so this can never divide by zero.
     std::size_t bucketIndex(const std::string& name) const {
         return hashKey(name) % buckets_.size();
     }
@@ -169,7 +169,7 @@ public:
         return removed;
     }
 
-    // If the load factor has crept above the threshold (§12.4), DOUBLE the
+    // If the load factor has crept above the threshold (ODS §5.1), DOUBLE the
     // bucket count and rehash; return the (possibly new) bucket count. This is
     // what keeps O(1) from decaying toward O(n) as you insert.
     std::size_t rehashIfNeeded() {

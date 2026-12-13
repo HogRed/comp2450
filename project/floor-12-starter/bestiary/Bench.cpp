@@ -354,7 +354,7 @@ void runNamesBenchmarkSweep() {
 //     `--` (there is nothing to time yet) while every other column still runs —
 //     so the command works from day one, same as benchmark balance / names.
 //   * std::unordered_map<std::string, Monster> — the LIBRARY hash table (a hash
-//     table under the hood, §12.9). Built inline. It tracks your HashTable: it
+//     table under the hood). Built inline. It tracks your HashTable: it
 //     is the library version of exactly what you built.
 //   * std::map<std::string, Monster> — Floor 10's balanced-tree map (O(log n)).
 //   * BST<Monster> — Floor 9's tree, built from SHUFFLED inserts so it stays
@@ -458,11 +458,11 @@ void runWhispersBenchmarkSweep() {
 // doors per room, not a door to every other room. We build the SAME synthetic
 // sparse graph of N rooms three ways and time a full breadth-first crossing of
 // each (visit every room from a start vertex that VARIES per iteration):
-//   * an adjacency MATRIX — a V×V grid of 0/1 (§13.4). Finding a room's
+//   * an adjacency MATRIX — a V×V grid of 0/1 (ODS §12.1). Finding a room's
 //     neighbors means scanning a whole ROW of V entries, so one BFS costs
 //     O(V²) no matter how few doors exist. Built INLINE.
 //   * an adjacency LIST (reference) — each room keeps a vector of only the
-//     doors that exist (§13.3), so one BFS costs O(V + E), and for a sparse map
+//     doors that exist (ODS §12.2), so one BFS costs O(V + E), and for a sparse map
 //     E grows like V, not V². Built INLINE — the "what your Graph is" baseline.
 //   * YOUR Graph (the student's adjacency-list class) — bfsOrder over the same
 //     sparse map. If bfsOrder is still stubbed (returns empty), this column

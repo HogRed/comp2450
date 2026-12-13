@@ -16,7 +16,7 @@ And the finale does not build an eighth container. It **reaches back** for two y
 
 All the new work is in **`hero/Graph.h`** — a concrete `Graph` class keyed on the room **name**, added **in parallel** to the working `Bag`, `BST` (Floor 9), `Registry` (Floor 10), and `HashTable` (Floor 11). Nothing earlier is touched. The one member is **provided**:
 
-- `std::unordered_map<std::string, std::vector<std::string>> adj_` — the adjacency list: `adj_["Lich"]` is the vector of rooms one passage from the Lich's chamber. The §13.3 representation in one declaration. (`std::unordered_map` is a Floor-11 callback and makes copy/destructor compiler-supplied — no Rule of Three here.)
+- `std::unordered_map<std::string, std::vector<std::string>> adj_` — the adjacency list: `adj_["Lich"]` is the vector of rooms one passage from the Lich's chamber. The ODS §12.2 representation in one declaration. (`std::unordered_map` is a Floor-11 callback and makes copy/destructor compiler-supplied — no Rule of Three here.)
 
 You write **six small method bodies**, in the clearly marked `// ===== YOU WRITE =====` block:
 
@@ -30,7 +30,7 @@ Also provided (you don't edit these):
 - `hero/GraphTests.h/.cpp` — `selftest crossing`, **six phases** over **fixed inline sample graphs** (it does *not* read `data/labyrinth.txt`, so the expected values are pinned). Phases 1–4 assert order-independent properties; phases 5–6 pin the exact visit order of a tiny controlled graph.
 - `data/labyrinth.txt` — the room graph (passages, not monsters). One edge per line (`RoomA | RoomB`); a single room on its own line is an isolated room. Connected **except** one sealed room (`Oubliette`) for the `reach … == false` demo; it has a **cycle** and a **branch** so BFS and DFS come out in different orders.
 - The REPL commands `map`, `doors`, `reach`, `cross`, `descend`, and `benchmark crossing`.
-- `benchmark crossing [N]` — the §13.4 contrast as a race: an adjacency **list** crossing vs an adjacency **matrix** crossing of the same sparse graph. The competitors are built **inline**, so the command works from day one; the *YourGraph* column prints `--` until you write `bfsOrder`.
+- `benchmark crossing [N]` — the ODS §12.1 contrast as a race: an adjacency **list** crossing vs an adjacency **matrix** crossing of the same sparse graph. The competitors are built **inline**, so the command works from day one; the *YourGraph* column prints `--` until you write `bfsOrder`.
 
 Everything from Floors 0–11 is in place and **working** — including your complete `BST`, the Floor 10 `Registry`, and the Floor 11 `HashTable`. The prior floors' work ships as finished reference code; this starter is self-contained.
 

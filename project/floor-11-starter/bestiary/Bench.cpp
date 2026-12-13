@@ -353,7 +353,7 @@ void runNamesBenchmarkSweep() {
 //     `--` (there is nothing to time yet) while every other column still runs —
 //     so the command works from day one, same as benchmark balance / names.
 //   * std::unordered_map<std::string, Monster> — the LIBRARY hash table (a hash
-//     table under the hood, §12.9). Built inline. It tracks your HashTable: it
+//     table under the hood). Built inline. It tracks your HashTable: it
 //     is the library version of exactly what you built.
 //   * std::map<std::string, Monster> — Floor 10's balanced-tree map (O(log n)).
 //   * BST<Monster> — Floor 9's tree, built from SHUFFLED inserts so it stays

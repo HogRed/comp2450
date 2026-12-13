@@ -108,7 +108,7 @@ public:
     bool        empty()       const { return count_ == 0; }
     std::size_t bucketCount() const { return buckets_.size(); }
 
-    // The §12.4 load factor: items divided by buckets. Provided so the page can
+    // The ODS §5.1 load factor: items divided by buckets. Provided so the page can
     // SHOW it without making the arithmetic the student's job. The TRIGGER
     // threshold (kMaxLoadFactor) is applied inside rehashIfNeeded (#6).
     double loadFactor() const {
@@ -129,7 +129,7 @@ public:
     // bucket CHANGES when the bucket count changes. When the new
     // table is full, swap it in. We build a fresh vector and swap rather than
     // mutating buckets_ while iterating it (mutating a container you are walking
-    // is the aliasing bug §8 warns about).
+    // is the aliasing bug to avoid).
     void rehash(std::size_t newBucketCount) {
         if (newBucketCount < 1) newBucketCount = 1;
         std::vector<Chain<Monster>> grown(newBucketCount);
@@ -157,7 +157,7 @@ public:
 
     // ----- Monday: compute where the name lives ----------------------
 
-    // Compute a hash CODE for a name — a MULTIPLICATIVE STRING HASH (§12.5).
+    // Compute a hash CODE for a name — a MULTIPLICATIVE STRING HASH (ODS §5.3.3).
     // Start an accumulator at 0 and, for each character, fold it in:
     //     h = h * 31 + static_cast<unsigned char>(c);
     // The multiply-and-add mixes EVERY character, so similar names ("Wisp" vs
@@ -175,7 +175,8 @@ public:
     }
 
     // Reduce the hash code to a valid bucket index — the MODULO HASH step
-    // (§12.5). This is where "compute where the name lives" becomes literal:
+    // (ODS §5.1.1 multiplies instead). This is where "compute where the name
+    // lives" becomes literal:
     //     return hashKey(name) % buckets_.size();
     // It MUST be `% bucketCount`, never an unchecked index. The constructor
     // guarantees buckets_.size() >= 1, so this can never divide by zero.

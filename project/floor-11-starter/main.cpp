@@ -693,7 +693,7 @@ int main() {
                 }
             }
             else if (cmd == "load") {
-                // The §12.4 numbers made visible: items, buckets, and their
+                // The ODS §5.1 numbers made visible: items, buckets, and their
                 // ratio. This is where you watch rehash double the bucket count
                 // (force growth by inserting past the threshold).
                 std::cout << "  count " << whispers.size()

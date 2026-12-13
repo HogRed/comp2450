@@ -11,23 +11,23 @@
 // lesson of the descent: it was never about storing. It is about connecting.
 //
 // =====================================================================
-// What this class is — an adjacency-list graph of dungeon rooms (§13.3)
+// What this class is — an adjacency-list graph of dungeon rooms (ODS §12.2)
 // =====================================================================
 // An UNDIRECTED, UNWEIGHTED graph (ODS Ch. 12). The rooms are VERTICES
-// (§13.1); the passages between them are EDGES. "Undirected" means a door you
-// walk through you can walk back through, so every edge runs both ways
-// (§13.5 contrast). "Unweighted" means every passage costs one step, so the
-// shortest path is simply the FEWEST DOORS — the number of hops — which is
-// exactly what breadth-first search finds for free (§13.6 → §13.7).
+// (ODS Ch. 12 opening); the passages between them are EDGES. "Undirected"
+// means a door you walk through you can walk back through, so every edge
+// runs both ways (ODS §12.4). "Unweighted" means every passage costs one
+// step, so the shortest path is simply the FEWEST DOORS — the number of hops
+// — which is exactly what breadth-first search finds for free (ODS §12.3.1).
 //
-// The representation is an ADJACENCY LIST (§13.3): each room keeps a list of
+// The representation is an ADJACENCY LIST (ODS §12.2): each room keeps a list of
 // the rooms it connects to directly. We store that as a
 // std::unordered_map<std::string, std::vector<std::string>> — adj_["Lich"] is
-// the vector of rooms one passage from the Lich's chamber. That is the §13.3
+// the vector of rooms one passage from the Lich's chamber. That is the ODS §12.2
 // representation in a single declaration, and using std::unordered_map is a
 // Floor-11 callback (the library hash map you met last floor) that makes
 // copy/destructor compiler-supplied (no Rule of Three for you here). The
-// CONTRAST representation — an adjacency MATRIX (§13.4), a V×V grid of 0/1 —
+// CONTRAST representation — an adjacency MATRIX (ODS §12.1), a V×V grid of 0/1 —
 // is read-for-contrast only: it reserves a slot for every POSSIBLE door
 // whether or not it exists, O(V²) space, wasteful for a sparse dungeon map.
 // The list stores only the doors that are really there.
@@ -142,7 +142,7 @@ public:
     bool        hasRoom(const std::string& r) const { return adj_.count(r) > 0; }
 
     // Read-only view of the adjacency list, so the `map` command can print
-    // each room and its doors (the §13.3 representation made visible).
+    // each room and its doors (the ODS §12.2 representation made visible).
     const std::unordered_map<std::string, std::vector<std::string>>& adjacency() const {
         return adj_;
     }
@@ -151,8 +151,8 @@ public:
     // The "shortest way down" the Floor 11 cliffhanger promised. A BFS that
     // tracks DISTANCE: the number of doors from `from` to `to`, or -1 if `to`
     // is unreachable. Because the graph is UNWEIGHTED, the level at which BFS
-    // first reaches a room IS its shortest hop-distance (§13.1 distance +
-    // §13.7 BFS, joined). The off-by-one is pinned here: the start room is 0
+    // first reaches a room IS its shortest hop-distance (ODS §12.3.1
+    // explains why). The off-by-one is pinned here: the start room is 0
     // doors from itself; an adjacent room is 1.
     //
     // This rides on YOUR neighbors() — so it returns -1 (everything
@@ -191,7 +191,7 @@ public:
     // Ensure `room` is a vertex in the graph. If it is not already a key in
     // adj_, create it with an EMPTY neighbor list; if it already exists, do
     // nothing (idempotent — adding an existing room must not wipe its doors).
-    // A vertex is just a key with a (possibly empty) adjacency list (§13.3).
+    // A vertex is just a key with a (possibly empty) adjacency list (ODS §12.2).
     //
     // TODO Floor 12 (Monday). Sketch:
     //     if (!adj_.count(room)) adj_[room] = {};
@@ -204,7 +204,7 @@ public:
 
     // Add an UNDIRECTED edge between `a` and `b`: make sure both rooms exist,
     // then record the passage in BOTH directions. A door you walk through you
-    // can walk back through (§13.5 contrast), so the edge is symmetric — `b`
+    // can walk back through (ODS §12.4), so the edge is symmetric — `b`
     // goes in `a`'s neighbor list AND `a` goes in `b`'s. The single most
     // common bug on this floor is connecting only one direction.
     //
@@ -219,7 +219,7 @@ public:
 
     // Return the rooms directly connected to `room` (a copy of its adjacency
     // list), or an empty vector if `room` has no doors or is not on the map.
-    // The §13.3 "list of adjacent vertices." Used by both traversals, by the
+    // The ODS §12.2 "list of adjacent vertices." Used by both traversals, by the
     // provided hops(), and by the `doors` command.
     //
     // Must be const, and must NOT insert on a missing key: adj_.operator[]
@@ -330,7 +330,7 @@ public:
 
 private:
     // The adjacency list: each room name maps to the list of rooms one passage
-    // away. The §13.3 representation in one declaration. std::unordered_map and
+    // away. The ODS §12.2 representation in one declaration. std::unordered_map and
     // std::vector are both RAII, so copy/destructor are compiler-supplied.
     std::unordered_map<std::string, std::vector<std::string>> adj_;
 
