@@ -48,7 +48,7 @@ Welcome, adventurer, to **COMP 2450 — Data Structures & Algorithms**. This sem
 
 ## The Rules of the Dungeon
 
-- **Pre-class.** Watch the floor's video and read the assigned ODS sections and the floor's Field Notes, where it has them, *before* arriving.
+- **Pre-class.** Read the assigned ODS sections and the floor's Field Notes, where it has them, *before* arriving. There are no pre-class videos; class time is for live coding and discussion.
 - **In class.** MWF 50-minute sessions. We will not re-read the textbook to you. We will wield it.
 - **Lab.** Hands-on exercises. Paired work encouraged.
 - **The Project.** A text-based dungeon crawler you grow every single floor. One unlock per week. By Floor 12 it is a real game.
