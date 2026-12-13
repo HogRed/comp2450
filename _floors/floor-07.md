@@ -4,7 +4,7 @@ floor_number: Floor 7
 order: 100
 flavor_quote: "Take your number. I will see you in order. There is no other order."
 week: 9
-zybook: "Chapter 7 (continued) — class focus §7.5–7.9 (queues)"
+reading: "ODS §2.3 (incl. §2.3.1), §3.1.1 (reread); §2.4 optional"
 ---
 
 ## The briefing
@@ -56,15 +56,15 @@ By the end of Floor 7 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 7, continued — the queue sections)
+### Reading (ODS §2.3, §3.1.1 — ArrayQueue and the linked queue)
 
-**The whole of Chapter 7 was assigned back on Floor 6** — this week we reach its queue material (§7.5–7.9). If you read the chapter through then, this is review. The pointers below are what *this week's* class leans on.
+**Read all of it.** Last week's stack worked one end; a queue works *opposite* ends, and the book shows what that costs on each kind of storage — free on a linked list, a puzzle on an array.
 
-Before **Monday**: §7.5 *Queue abstract data type* — enqueue, dequeue, front, and the FIFO contract; and §7.7 *Queues using linked lists* — a queue built on a linked list, which is exactly this week's adapter over your `Chain<T>`.
-Before **Wednesday**: §7.6 *C++ queue class* — the standard library's own `std::queue`, the adapter pattern you're recreating; and §7.8 *Array-based queues* — the same queue ADT on a different container.
-Before **Friday**: §7.9 *Deque abstract data type* — the double-ended queue, where items go in and out at *both* ends. (Friday's hot-potato simulation is class material built on the plain queue.)
+Before **Monday**: §3.1.1 Queue Operations, again — you read it on Floor 4. `add(x)` at the tail and `remove()` at the head, both O(1): that is your adapter, `push_back` to enqueue and `pop_front` to dequeue. Then glance back at the last sentence of §1.2.1 — the same two calls, in the book's own words.
+Before **Wednesday**: §2.3 `ArrayQueue` — why last week's `ArrayStack` makes a poor queue, and how modular arithmetic turns a plain array into a *circular* one whose items wrap around the end. Hot Potato is a circle too: the name at the front goes to the back, again and again.
+Before **Friday**: §2.3.1 Summary — `add(x)` and `remove()` in O(1) on an array this time, with the same amortized resize you met last week. If you want more, §2.4 `ArrayDeque` (optional) uses the same circular trick to add and remove at *both* ends.
 
-Skim the ZyBook §7.5 animation that enqueues three letters and dequeues them. Watch for the *opposite-ends* movement — and contrast it mentally with last week's §7.1 stack animation, which moved the same end up and down. The contrast is the whole lesson.
+The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
 

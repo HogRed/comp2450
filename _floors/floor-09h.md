@@ -4,7 +4,7 @@ floor_number: Floor 9½
 order: 140
 flavor_quote: "A tree leans the way it was planted. It takes a hand the tree cannot feel to set the branches level again — and the line, once short, stays short."
 week: 12
-zybook: "Chapter 10 (Balanced Trees) — class focus §10.1–10.4 (AVL trees & rotations)"
+reading: "ODS §7.2 (rotations only), §9.4 (the AVL paragraphs) + Floor 9½ Field Notes"
 ---
 
 ## The briefing
@@ -54,17 +54,21 @@ By the end of Floor 9½ you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 10, *Balanced Trees* — §10.1–10.4 AVL + a §10.5 red-black skim this week)
+### Reading (ODS §7.2, §9.4 — rotations and the AVL tree)
 
-This is new reading, and it is short. Chapter 10 is the chapter that fixes Chapter 8's catch. Read the AVL sections; the red-black sections are a skim for context (they are the family `std::set`/`std::map` actually belong to).
+**Read all of it.** It is short. ODS has no AVL chapter: it teaches the rotation inside a different tree (§7.2) and describes AVL trees in two paragraphs (§9.4), so the Field Notes carry the rest — the balance factor, the one-node decision, and the route from your hand-rolled tree to `std::set`.
 
-- Before **Monday** — §10.1 *AVL: A balanced tree*. The one definition that matters: a node's **balance factor** is the height of its left subtree minus the height of its right, and an AVL tree keeps every balance factor in {−1, 0, +1}. The convention that matters: an empty subtree counts as height −1 (one less than a leaf) — that is what the provided `signedHeight` uses, and the reason a three-node stick comes out *unbalanced* rather than balanced.
-- Before **Wednesday** — §10.2 *AVL rotations*. Watch a single left and right rotation and convince yourself, by reading the values left-to-right, that the **in-order order does not change**. Then §10.3 *AVL insertions* — how a real tree decides *which* rotation to apply and does it automatically on every insert. (You will write the decision for *one* node; §10.3 is the whole machine you are deliberately **not** building.)
-- Before **Friday** — §10.5 *Red-black trees* (skim). You do not implement one — but `std::set` and `std::map` are red-black trees, so this is the structure you are about to benchmark against and then rely on for the rest of the course. If you want the matching AVL case, §10.4 *AVL removals* mirrors Floor 9's remove with a rebalance bolted on.
+Before **Monday**: Field Notes, sections 1, 2 and 3 — the stick, `signedHeight` and the **balance factor**, and the AVL invariant. Then the AVL paragraphs of §9.4 Discussion and Exercises: at every node, the two subtree heights differ by at most one. Take the Fibonacci argument for its conclusion: an AVL tree's height stays close to log n. The convention that matters: an empty subtree counts as height −1, exactly as ODS's own `height()` in §6.1.1 does — that is what the provided `signedHeight` uses, and the reason a three-node stick comes out *unbalanced* rather than balanced.
+Before **Wednesday**: §7.2 `Treap`, for the rotations only — Figure 7.6 and the `rotateLeft`/`rotateRight` code. Skip the random priorities. Read the values in Figure 7.6 left to right and convince yourself the **in-order order does not change**. Then Field Notes, section 4, which sets the book's parent-pointer rotation beside the one you will write.
+Before **Friday**: Field Notes, sections 5, 6 and 7 — choosing the single rotation for one node; the full AVL machine you are deliberately **not** building (keep §9.4's Figure 9.10 open beside it); and why you reach for `std::set` instead. `std::set` and `std::map` are red-black trees, the structure the rest of ODS Chapter 9 builds — that is Floor 10's reading.
+
+Read alongside the **[Floor 9½ Field Notes]({{ site.baseurl }}/companion/floor-09h/)**.
+
+The quiz at the start of next Monday's class covers this reading.
 
 > **The honest admission, restated.** This is the one floor where the lab tells you *not* to finish the data structure. Implementing a correct self-balancing tree — rotations at every level, the four rebalance cases, removal — is a real piece of work, and the standard library has done it. The skill this week is to *understand the move well enough to trust the library*: measure the imbalance, perform one rotation by hand, and read the benchmark that proves why `std::set` exists.
 
-There are no pre-class videos beyond the chapter's own animations. Class is live coding all three days.
+There are no pre-class videos. Class is live coding all three days.
 
 ## In-class (MWF)
 

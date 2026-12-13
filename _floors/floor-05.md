@@ -4,7 +4,7 @@ floor_number: Floor 5
 order: 80
 flavor_quote: "The lens does not know the shelf. The lens only knows how to move and how to stop."
 week: 7
-zybook: "Chapter 6 (continued) — class focus §6.14 (iterators)"
+reading: "Floor 5 Field Notes (ODS has no iterator reading)"
 ---
 
 ## The briefing
@@ -79,15 +79,17 @@ By the end of Floor 5 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 6, continued — the iterator sections)
+### Reading (Floor 5 Field Notes)
 
-**The whole of Chapter 6 was assigned back on Floor 4** — this week we reach its iterator material (§6.14). If you read the chapter through on Floor 4, this is review; if not, read the rest now. The pointers below are what *this week's* class leans on.
+**Read all of it.** ODS walks its lists with loops and indexes and never once says the word *iterator* — so this week the Field Notes *are* the reading.
 
-Before **Monday**: §6.14 *List* — read the first half, where an *iterator* is introduced as "an object that points to a location in a list," and `begin()` / `end()` give you the two ends. That arrow-that-points-into-a-container is the abstraction you'll build for `Chain<T>`.
-Before **Wednesday**: the rest of §6.14 — traversing with `begin()`/`end()`, the range-based `for` loop over a list, and `insert()`/`erase()` at an iterator position. Notice that one iterator interface drives every walk.
-Before **Friday**: no new section — iterator *categories* (input → random-access), the separate `const_iterator` type, and L-values vs R-values are class material this floor. The textbook's §6.14 hands you the iterator; we build the rest on top of it.
+Before **Monday**: Field Notes, sections 1 and 2 — what an iterator is and its five typedefs, then `begin`/`end` and how the range-based `for` loop turns into calls you are about to write for `Chain<T>`
+Before **Wednesday**: Field Notes, sections 3 and 4 — why `const_iterator` is its own type and not `const iterator`, then `std::find` and `std::find_if` searching three different containers through one interface
+Before **Friday**: Field Notes, sections 5, 6 and 7 — the category ladder, `operator--` with `rbegin`/`rend`, and how to read the error `std::sort` throws at a chain
 
-Watch §6.14's animation of the list accessing elements through an iterator — the arrow advancing across the cells. Then picture the same arrow walking a vector versus a list — same interface, different storage. That is the abstraction you're building.
+All seven sections are in the **[Floor 5 Field Notes]({{ site.baseurl }}/companion/floor-05/)**.
+
+The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
 
@@ -171,7 +173,7 @@ restore your code after each one.
    std::sort(hero.eventLog.begin(), hero.eventLog.end());
    ```
 
-   Build — it fails. Paste the full compiler error. Find and quote the line that names an iterator category requirement. Visual Studio never writes "random access" in words: the category shows up only as the name of `std::sort`'s template parameter, `_RanIt`, in the *see reference to function template instantiation* notes (g++ spells it `_RandomAccessIterator`). Then, in one sentence: which operation is the standard library asking for that your iterator doesn't provide? Delete the line.
+   Build — it fails. You have seen this error before, in the Field Notes, so don't paste it. Answer in your own words instead. First: what does the error tell you about the category of `Chain`'s iterator, and what category does `std::sort` need? Then, in two or three sentences: why would a sorting algorithm demand that category? Think about how a sort moves through the range, and what that would cost on a chain of nodes. Delete the line.
 
 5. **`auto` vs spelled-out types.** The starter has no range-based loop over the event log, so write one first. The same spot in `main.cpp` you used for item 4 is a fine temporary home:
 

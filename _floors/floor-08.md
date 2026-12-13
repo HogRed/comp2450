@@ -4,7 +4,7 @@ floor_number: Floor 8
 order: 120
 flavor_quote: "A line remembers what came before it. A tree remembers where everything belongs."
 week: 10
-zybook: "Chapter 8 (Trees) — full chapter; class focus §8.1–8.2"
+reading: "ODS Chapter 6 opening, §6.1 (incl. §6.1.1, §6.1.2)"
 ---
 
 ## The briefing
@@ -26,7 +26,7 @@ For two floors you built containers by *adapting* a `Chain<T>`. A `Stack<T>` was
 
 <figure class="diagram">
   <img src="{{ '/assets/diagrams/tree-anatomy.svg' | relative_url }}" alt="A seven-node tree A through G. A is the root with no parent; B, C, D are its children on level 1; E and F hang under B and G hangs under D on level 2. The childless nodes C, E, F, G are leaves. Lines between nodes are edges. A right-hand axis marks level and depth per row; a bracket marks the tree's height as 2."/>
-  <figcaption>The whole vocabulary of §8.1 on one picture. <strong>Root</strong>: the one node with no parent. <strong>Leaf</strong>: a node with no children. <strong>Edge</strong>: the link from a parent to a child. <strong>Depth</strong> of a node: edges from the root down to it. <strong>Height</strong> of the tree: the largest depth — here 2.</figcaption>
+  <figcaption>The whole vocabulary of this week's reading on one picture. <strong>Root</strong>: the one node with no parent. <strong>Leaf</strong>: a node with no children. <strong>Edge</strong>: the link from a parent to a child. <strong>Depth</strong> of a node: edges from the root down to it. <strong>Height</strong> of the tree: the largest depth — here 2.</figcaption>
 </figure>
 
 You will learn three things this week, and the third is the quiet payoff to your last two floors:
@@ -55,19 +55,19 @@ By the end of Floor 8 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 8, *Trees* — the whole chapter)
+### Reading (ODS §6.1 — BinaryTree)
 
-**Read all of Chapter 8.** That includes the binary-search-tree and trie sections we will not touch in class until later floors. The Hold spends three more floors inside this chapter; reading it once, whole, now is how you see where this week fits in the larger map. We map *class time* to specific sections below — but the **reading assignment is the entire chapter**, and the pre-class checks may draw from any of it.
+**Read all of it.** The opening pages of Chapter 6 and §6.1 give you the tree's whole vocabulary and the one recursive shape that every tree method this week shares. The book's trees are binary; read them for the words and the shape, not the "two".
 
-The sections class leans on this week, and what to watch for in each:
+Before **Monday**: the Chapter 6 opening, before §6.1 — root, parent, child, depth, ancestor, descendant, subtree, height, leaf. Every one of those words applies to *any* tree, not just two-child ones. Then the §6.1 introduction and §6.1.1 Recursive Algorithms: `size(u)` and `height(u)` are your `countFrom` and `heightFrom`, with a loop over the children where the book has `left` and `right`.
+Before **Wednesday**: §6.1.2 Traversing Binary Trees. It opens with the recursive walk behind `preOrderInto`. It ends with the **breadth-first traversal**, which keeps a queue `q` of nodes still to visit — that is your `levelOrder`, and the `Queue<T>` you built last week is its `q`.
+Before **Friday**: reread the opening's definitions of **depth** and **ancestor**: a node `w` on the path from `u` up to the root is an ancestor of `u`. That sentence *is* the `lineage` algorithm, and the `parent` pointer in the §6.1 node is how you walk it. Read it as pseudocode.
 
-- Before **Monday** — §8.1 *Binary trees*. Read it for the **vocabulary**, not the "binary" part. Root, leaf, internal node, parent, ancestors, edge, depth, level, height: every one of those terms applies to *any* tree, not just two-child ones. We build the general case first; the two-children-with-a-rule special case comes a floor or two on.
-- Before **Wednesday** — §8.2 *Applications of trees*. Watch the animation "*a file system is a hierarchy that can be represented by a tree*." A folder containing files and other folders is exactly the structure you are building: a node with a bag of children. McCown's classification is a file system for monsters.
-- Before **Friday** — re-read the §8.1 definitions of **depth** and **height** and the line *"a node's ancestors include the node's parent, the parent's parent, etc., up to the tree's root."* That sentence *is* the `lineage` algorithm — read it as pseudocode.
+§6.2, the binary search tree, is next floor's reading. If you skim it now, next week is review, not a cold start.
 
-The rest of the chapter (§8.3 onward — BST search, insert, remove, inorder traversal, recursion, tries) is **not** wasted pre-reading: it is the next two floors. Reading it now means that when we get there, you are reviewing, not meeting it cold.
+> **A note on "binary."** ODS covers **binary** trees only (§6.1): every node has at most a `left` and a `right` child. We are deliberately starting with the **general** tree — any number of children, no ordering rule — because the vocabulary and the recursion are clearest there. So where the book adds `size(u->left)` and `size(u->right)`, you loop over a bag of children and add them all. The next floors add the two constraints (at most two children; left < node < right) that turn this loose tree into a `BST`, and you will see exactly what each constraint buys.
 
-> **A note on "binary."** The ZyBook chapter is mostly about *binary* trees (≤ 2 children) and *binary search* trees. We are deliberately starting with the **general** tree — any number of children, no ordering rule — because the vocabulary and the recursion are clearest there. The next floors add the two constraints (at most two children; left < node < right) that turn this loose tree into a `BST`, and you will see exactly what each constraint buys.
+The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
 

@@ -4,7 +4,7 @@ floor_number: Floor 6
 order: 90
 flavor_quote: "Push, and the hall remembers. Pop, and the hall forgets in the reverse order it learned. There is no other order."
 week: 8
-zybook: "Chapter 7 — full chapter; class focus §7.1–7.4 (stacks)"
+reading: "ODS §1.2.1 (reread), §2.1 (incl. §2.1.1–§2.1.3)"
 ---
 
 ## The briefing
@@ -70,15 +70,15 @@ By the end of Floor 6 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 7 — the whole chapter)
+### Reading (ODS §1.2.1, §2.1 — the Stack interface and ArrayStack)
 
-**Read all of Chapter 7.** The reading assignment is the entire chapter — including the queue sections we won't reach in class until next floor. Reading them now means next week is review, not a cold start. The day-by-day pointers below are what *this week's* class (stacks) leans on.
+**Read all of it.** The book gives you the stack twice: once as a contract (push, pop, last in first out) and once as an array that keeps it. This week you build a third version on your `Chain<T>`, and seeing two kinds of storage under one contract is the whole adapter lesson.
 
-Before **Monday**: §7.1 *Stack abstract data type* — push, pop, top, and the LIFO contract; and §7.3 *Stacks using linked lists* — a stack built on a linked list, which is exactly this week's adapter over your `Chain<T>`.
-Before **Wednesday**: §7.2 *C++ stack class* — the standard library's own `std::stack`, the adapter pattern you're recreating; and §7.4 *Array-based stacks* — the same stack ADT on a different container, so you see why the adapter doesn't care what's underneath.
-Before **Friday**: no new stack section to read — undo, and "a recursive call is an implicit stack," are class material. For the textbook's classic stack application, skim §7.10 *LAB: Calculator*, where a stack evaluates an expression (the same shape as Wednesday's bracket check).
+Before **Monday**: §1.2.1 The `Queue`, `Stack`, and `Deque` Interfaces, again — you met it on Floor 0. This time read the LIFO paragraph and the last sentence of the section closely: a `Stack` needs only `addFirst(x)` and `removeFirst()`. That is exactly what your adapter does with `push_front` and `pop_front`.
+Before **Wednesday**: the §2.1 introduction and §2.1.1 The Basics — the same stack ADT on a backing array. Notice which end is cheap: `add(i,x)` costs O(n − i), so an array stack works at the *back*, while your chain stack works at the *front*. Each picks the end its storage makes cheap, and `isBalanced` never knows the difference.
+Before **Friday**: §2.1.2 Growing and Shrinking and §2.1.3 Summary — why a push still costs O(1) on average (the book says *amortized*) even though, every so often, one push copies the whole array. Undo and "a recursive call is an implicit stack" are class material, not reading.
 
-Skim the ZyBook §7.1 animation that pushes three letters onto a stack and pops them off — the LIFO contract takes ninety seconds to absorb visually and saves you twenty minutes of confusion in code.
+The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
 

@@ -4,7 +4,7 @@ floor_number: Floor 9
 order: 130
 flavor_quote: "Ask the tree a name. It will not search everywhere — only left, or only right, and the half it does not choose it never thinks of again."
 week: 11
-zybook: "Chapter 8 (Trees) — full chapter; class focus §8.3–8.8 (binary search trees)"
+reading: "ODS §6.2 (incl. §6.2.1–§6.2.4)"
 ---
 
 ## The briefing
@@ -59,17 +59,19 @@ By the end of Floor 9 you will be able to:
 
 ## Pre-class
 
-### Reading (ZyBook Ch. 8, *Trees* — §8.3–8.8 this week)
+### Reading (ODS §6.2 — BinarySearchTree)
 
-You already read all of Chapter 8 on Floor 8. This week we **live inside §8.3–8.8** — the binary-search-tree sections you previewed then and were promised you'd return to. Re-read them; they are the week, not background.
+**Read all of it.** Last week's tree with one rule added: everything left of a node is smaller, everything right is larger. §6.2 is the floor in the book's words — search, add, remove, and an honest account of what can go wrong.
 
-- Before **Monday** — §8.3 *Binary search trees* (the ordering property) and §8.4 *BST search algorithm*. Say the rule out loud each step: *less than? go left. greater than? go right.* Then §8.7 *BST insert algorithm* — insert is the same downward walk as search, right up until it falls off the bottom into an empty spot. If you read one more, make it §8.6 *BST height and insertion order*: it shows, in the book's own words, why inserting in *sorted* order is the worst thing you can do to a tree — our phase-5 stick.
-- Before **Wednesday** — §8.5 *BST inorder traversal*. The key sentence to internalize: *an inorder traversal visits a BST from smallest to largest.* Ask yourself **why** before class — it is the whole reason BSTs are everywhere. (§8.10 *BST: Recursion* is the recursive shape your `destroy` and `clone` will share.)
-- Before **Friday** — §8.8 *BST remove algorithm*. The hard reading of the chapter: §8.8.1 is the leaf / single-child case, §8.8.2 the two-children case. Watch for the word **successor**. We will write it together, but arrive having seen the shape of the problem.
+Before **Monday**: the §6.2 introduction (the binary search tree property), §6.2.1 Searching and §6.2.2 Addition. Say the rule out loud each step: *less than? go left. greater than? go right.* Addition is the same downward walk as search, right up until it falls off the bottom into an empty spot. ODS's nodes carry a `parent` pointer and its code walks with loops; your `BST` has no parent pointer and makes the same walks recursively.
+Before **Wednesday**: one paragraph of §6.3 Discussion and Exercises — the one that defines pre-order, post-order and **in-order** traversal. Put it beside the §6.2 introduction and ask yourself **why** an in-order walk visits a BST from smallest to largest — it is the whole reason BSTs are everywhere. (Last week's §6.1.1 is the recursive shape your `destroy` and `clone` will share.)
+Before **Friday**: §6.2.3 Removal — the hard reading of the floor. Figure 6.8 is the leaf and one-child case; Figure 6.9 is the two-child case, where the replacement is *the smallest value greater than `u.x`*. That value has a name, the **successor**, and we will write it together. Then §6.2.4 Summary: the book's own theorem for this tree is O(n) per operation, and the book itself calls that theorem "unimpressive".
 
-> **A note on "balanced."** The chapter shows you BSTs at their best — bushy, shallow, fast. It is honest about the catch, and so are we: a BST is only fast if it is *balanced*, and nothing in this floor's code forces it to be. Insert your data already sorted and the tree degenerates into a glorified linked list. Floor 9½ adds the rule that keeps it balanced. This floor earns that floor.
+> **A note on "balanced."** §6.2 shows you BSTs at their best — bushy, shallow, fast. It is honest about the catch, and so are we: a BST is only fast if it is *balanced*, and nothing in this floor's code forces it to be. Insert your data already sorted and the tree degenerates into a glorified linked list. Floor 9½ adds the rule that keeps it balanced. This floor earns that floor.
 
-There are no pre-class videos beyond the chapter's own animations. Class is live coding, all three days.
+The quiz at the start of next Monday's class covers this reading.
+
+There are no pre-class videos. Class is live coding, all three days.
 
 ## In-class (MWF)
 
