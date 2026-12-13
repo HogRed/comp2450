@@ -67,6 +67,8 @@ Before **Friday**: reread the opening's definitions of **depth** and **ancestor*
 
 > **A note on "binary."** ODS covers **binary** trees only (§6.1): every node has at most a `left` and a `right` child. We are deliberately starting with the **general** tree — any number of children, no ordering rule — because the vocabulary and the recursion are clearest there. So where the book adds `size(u->left)` and `size(u->right)`, you loop over a bag of children and add them all. The next floors add the two constraints (at most two children; left < node < right) that turn this loose tree into a `BST`, and you will see exactly what each constraint buys.
 
+> **A misprint to watch for.** In §6.1.2, the book's `bfTraverse()` takes the next node with `q.remove(q.size()-1)`, which is the *back* of `q`. Run exactly as printed, that turns `q` into a stack: the walk dives down the right-hand branch first instead of sweeping the tree level by level. The text and Figure 6.4 describe the right idea, which is to take from the **front** (`q.remove(0)`): first in, first out. Your `levelOrder` dequeues from the front of your `Queue<T>`, which is what the book means.
+
 The quiz at the start of next Monday's class covers this reading.
 
 There are no pre-class videos. Class time is for live coding and discussion together — your reading is the prep.
